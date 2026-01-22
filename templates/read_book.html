@@ -1,0 +1,1660 @@
+{% extends "base.html" %}
+
+{% block title %}📖 Читать: {{ book.title }} - Новогодняя Библиотека 🎄{% endblock %}
+
+{% block content %}
+<div class="read-book-christmas">
+    <!-- Новогодний заголовок -->
+    <div class="christmas-reading-header">
+        <div class="snowy-breadcrumb">
+            <a href="/book/{{ book.id }}" class="breadcrumb-link">
+                <i class="fas fa-arrow-left"></i> 🎄 Назад к описанию книги
+            </a>
+            <div class="breadcrumb-snowflakes">
+                <span>❄</span>
+                <span>❅</span>
+                <span>❆</span>
+            </div>
+        </div>
+        
+        <div class="christmas-book-header">
+            <div class="book-cover-christmas">
+                <img src="{% if book.image_filename %}/static/img/book_covers/{{ book.image_filename }}{% else %}/static/img/default_cover.jpg{% endif %}" 
+                     alt="{{ book.title }}"
+                     onerror="this.src='/static/img/default_cover.jpg'">
+                <div class="cover-decoration">🎄</div>
+            </div>
+            
+            <div class="book-header-details-christmas">
+                <h1 class="christmas-book-title">
+                    <span class="book-title-text">{{ book.title }}</span>
+                    <span class="title-decoration">✨</span>
+                </h1>
+                
+                <div class="book-meta-christmas">
+                    <p class="book-author-christmas">
+                        <i class="fas fa-user-pen"></i> 🎅 {{ book.author }}
+                    </p>
+                    
+                    {% if book.genre %}
+                    <p class="book-genre-christmas">
+                        <i class="fas fa-tag"></i> 🎁 {{ book.genre }}
+                    </p>
+                    {% endif %}
+                    
+                    {% if book.year %}
+                    <p class="book-year-christmas">
+                        <i class="fas fa-calendar"></i> 🕰️ {{ book.year }} год
+                    </p>
+                    {% endif %}
+                </div>
+                
+                <div class="reading-motivation">
+                    <div class="motivation-icon">📚</div>
+                    <div class="motivation-text">
+                        <strong>Новогоднее чтение у камина</strong>
+                        <p>Наслаждайтесь чтением в праздничной атмосфере!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Новогодние элементы управления -->
+    <div class="christmas-controls-panel">
+        <div class="controls-title">
+            <i class="fas fa-candy-cane"></i> 🎄 Управление чтением
+        </div>
+        
+        <div class="christmas-controls">
+            <button onclick="toggleNightMode()" class="btn-christmas-control btn-christmas-night">
+                <i class="fas fa-moon"></i> 🌙 Ночной режим
+            </button>
+            <button onclick="increaseFontSize()" class="btn-christmas-control btn-christmas-font-plus">
+                <i class="fas fa-text-height"></i> 🔠 Увеличить шрифт
+            </button>
+            <button onclick="decreaseFontSize()" class="btn-christmas-control btn-christmas-font-minus">
+                <i class="fas fa-text-width"></i> 🔡 Уменьшить шрифт
+            </button>
+            <button onclick="toggleSnow()" class="btn-christmas-control btn-christmas-snow">
+                <i class="fas fa-snowflake"></i> ❄️ Снегопад
+            </button>
+            <button onclick="printBook()" class="btn-christmas-control btn-christmas-print">
+                <i class="fas fa-print"></i> 🖨️ Печать
+            </button>
+            <button onclick="toggleFireplace()" class="btn-christmas-control btn-christmas-fire">
+                <i class="fas fa-fire"></i> 🔥 Камин
+            </button>
+        </div>
+    </div>
+    
+    <!-- Новогодний контейнер для книги -->
+    <div class="christmas-book-container">
+        <div class="book-sidebar-left">
+            <div class="sidebar-decor">
+                <div class="candle">🕯️</div>
+                <div class="gift">🎁</div>
+                <div class="bell">🔔</div>
+            </div>
+        </div>
+        
+        <div class="book-content-christmas" id="bookContent">
+            {% if book.content %}
+                <div class="content-wrapper">
+                    {{ book.content|safe }}
+                </div>
+            {% else %}
+                <div class="no-content-christmas">
+                    <div class="no-content-icon">📖</div>
+                    <h3>Содержание книги пока не добавлено</h3>
+                    <p>Текст книги будет доступен после того, как администратор добавит его.</p>
+                    <p class="christmas-hint">🎅 Это отличный повод насладиться другими новогодними книгами!</p>
+                    
+                    {% if user and user.is_admin %}
+                    <a href="/book/{{ book.id }}/edit" class="btn-christmas-edit">
+                        <i class="fas fa-edit"></i> 🎄 Добавить содержание
+                    </a>
+                    {% endif %}
+                    
+                    <div class="suggested-books">
+                        <h4>🎁 Пока можете почитать:</h4>
+                        <ul>
+                            <li>📚 Новогодние рассказы</li>
+                            <li>🎄 Рождественские истории</li>
+                            <li>✨ Зимние сказки</li>
+                        </ul>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="book-sidebar-right">
+            <div class="sidebar-decor">
+                <div class="tree">🎄</div>
+                <div class="star">⭐</div>
+                <div class="snowman">⛄</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Новогодний прогресс чтения -->
+    <div class="christmas-progress">
+        <div class="progress-header">
+            <h3><i class="fas fa-sleigh"></i> 🎅 Ваш прогресс чтения</h3>
+            <p>До завершения книги осталось...</p>
+        </div>
+        
+        <div class="christmas-progress-bar">
+            <div class="progress-track">
+                <div class="progress-fill-christmas" id="progressFill"></div>
+                <div class="progress-markers">
+                    <span class="marker" style="left: 25%">25%</span>
+                    <span class="marker" style="left: 50%">50%</span>
+                    <span class="marker" style="left: 75%">75%</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="progress-info-christmas">
+            <div class="progress-stats">
+                <span id="progressText">Прогресс чтения: <strong>0%</strong></span>
+                <span id="pagesRead">Прочитано страниц: <strong>0</strong></span>
+                <span id="timeRemaining">Осталось времени: <strong>--</strong></span>
+            </div>
+            
+            <div class="progress-actions">
+                <button onclick="markAsRead()" class="btn-christmas-complete">
+                    <i class="fas fa-check-circle"></i> 🎯 Завершить чтение
+                </button>
+                <button onclick="takeBreak()" class="btn-christmas-break">
+                    <i class="fas fa-mug-hot"></i> ☕ Перерыв
+                </button>
+            </div>
+        </div>
+        
+        <div class="reading-tips">
+            <div class="tip">
+                <i class="fas fa-lightbulb"></i>
+                <strong>Совет:</strong> Читайте по 30 минут в день для лучшего усвоения
+            </div>
+        </div>
+    </div>
+    
+    <!-- Новогодняя навигация -->
+    <div class="christmas-navigation">
+        <div class="nav-buttons">
+            <a href="/book/{{ book.id }}" class="btn-christmas-back">
+                <i class="fas fa-book"></i> 📚 Вернуться к описанию
+            </a>
+            
+            {% if user_book and user_book.read_status != "read" %}
+            <form method="post" action="/book/{{ book.id }}/update-status" class="christmas-form">
+                <input type="hidden" name="read_status" value="read">
+                <button type="submit" class="btn-christmas-finish">
+                    <i class="fas fa-flag-checkered"></i> 🏁 Завершить чтение
+                </button>
+            </form>
+            {% endif %}
+            
+            <button onclick="shareBook()" class="btn-christmas-share">
+                <i class="fas fa-share"></i> 📤 Поделиться
+            </button>
+        </div>
+        
+        <div class="christmas-wishes">
+            <div class="wish-icon">🎄</div>
+            <div class="wish-text">
+                <strong>Счастливого чтения в новогодние праздники!</strong>
+                <p>Пусть каждая страница приносит радость и вдохновение!</p>
+            </div>
+            <div class="wish-icon">🎅</div>
+        </div>
+    </div>
+    
+    <!-- Новогодний камин (изначально скрыт) -->
+    <div id="fireplace" class="christmas-fireplace">
+        <div class="fireplace-content">
+            <div class="fireplace-mantel">
+                <div class="mantel-decor">
+                    <span>🎄</span>
+                    <span>🕯️</span>
+                    <span>🎁</span>
+                    <span>🔔</span>
+                </div>
+            </div>
+            <div class="fireplace-fire">
+                <div class="flame flame-1">🔥</div>
+                <div class="flame flame-2">🔥</div>
+                <div class="flame flame-3">🔥</div>
+            </div>
+            <div class="fireplace-logs">
+                <div class="log">🪵</div>
+                <div class="log">🪵</div>
+                <div class="log">🪵</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Снегопад (изначально скрыт) -->
+    <div id="snowfall" class="christmas-snowfall"></div>
+</div>
+
+<style>
+/* Основные стили новогодней страницы чтения */
+:root {
+    --christmas-red: #c62828;
+    --christmas-green: #2e7d32;
+    --christmas-gold: #ffd700;
+    --christmas-silver: #e0e0e0;
+    --winter-blue: #0d47a1;
+    --snow-white: #f8f9fa;
+    --fire-orange: #ff6f00;
+    --candle-glow: #fff9c4;
+}
+
+.read-book-christmas {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 248, 225, 0.95));
+    border-radius: 25px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    border: 4px solid var(--christmas-gold);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    animation: pageGlow 4s infinite alternate;
+}
+
+@keyframes pageGlow {
+    0% { box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
+    100% { box-shadow: 0 10px 40px rgba(255, 215, 0, 0.3); }
+}
+
+/* Заголовок страницы */
+.christmas-reading-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 3px dashed var(--christmas-red);
+    position: relative;
+}
+
+.snowy-breadcrumb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, rgba(198, 40, 40, 0.1), rgba(46, 125, 50, 0.1));
+    border-radius: 15px;
+    border: 2px solid var(--christmas-gold);
+}
+
+.breadcrumb-link {
+    color: var(--christmas-red) !important;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+}
+
+.breadcrumb-link:hover {
+    color: var(--christmas-green) !important;
+    transform: translateX(-5px);
+}
+
+.breadcrumb-snowflakes span {
+    color: var(--christmas-gold);
+    font-size: 1.2rem;
+    margin-left: 0.5rem;
+    animation: snowflakeSpin 3s infinite linear;
+    display: inline-block;
+}
+
+.breadcrumb-snowflakes span:nth-child(1) { animation-delay: 0s; }
+.breadcrumb-snowflakes span:nth-child(2) { animation-delay: 1s; }
+.breadcrumb-snowflakes span:nth-child(3) { animation-delay: 2s; }
+
+@keyframes snowflakeSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.christmas-book-header {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.book-cover-christmas {
+    width: 120px;
+    height: 180px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 
+        0 8px 25px rgba(0,0,0,0.2),
+        0 0 20px rgba(255, 215, 0, 0.3);
+    position: relative;
+    border: 3px solid var(--christmas-red);
+    flex-shrink: 0;
+}
+
+.book-cover-christmas img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.book-cover-christmas:hover img {
+    transform: scale(1.05);
+}
+
+.cover-decoration {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--christmas-gold);
+    color: var(--christmas-red);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    animation: decorationBounce 2s infinite;
+}
+
+@keyframes decorationBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(180deg); }
+}
+
+.book-header-details-christmas {
+    flex: 1;
+    min-width: 300px;
+}
+
+.christmas-book-title {
+    color: var(--christmas-red);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.book-title-text {
+    background: linear-gradient(45deg, var(--christmas-red), var(--christmas-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.title-decoration {
+    font-size: 2.5rem;
+    animation: sparkle 1.5s infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.book-meta-christmas p {
+    color: var(--christmas-green);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.book-meta-christmas i {
+    color: var(--christmas-red);
+    width: 20px;
+}
+
+.reading-motivation {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(198, 40, 40, 0.1));
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+    border: 2px solid var(--christmas-gold);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: motivationPulse 3s infinite;
+}
+
+@keyframes motivationPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.motivation-icon {
+    font-size: 2rem;
+}
+
+.motivation-text strong {
+    color: var(--christmas-red);
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+.motivation-text p {
+    color: var(--christmas-green);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Панель управления */
+.christmas-controls-panel {
+    background: linear-gradient(135deg, var(--christmas-green), #1b5e20);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border: 3px solid var(--christmas-gold);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.controls-title {
+    color: white;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.christmas-controls {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-christmas-control {
+    background: white;
+    color: var(--christmas-green);
+    border: 2px solid var(--christmas-gold);
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.btn-christmas-control:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-christmas-night:hover { background: #2c3e50; color: white; }
+.btn-christmas-font-plus:hover { background: var(--christmas-green); color: white; }
+.btn-christmas-font-minus:hover { background: var(--christmas-red); color: white; }
+.btn-christmas-snow:hover { background: #e3f2fd; color: #0d47a1; }
+.btn-christmas-print:hover { background: #f5f5f5; color: #333; }
+.btn-christmas-fire:hover { background: var(--fire-orange); color: white; }
+
+/* Контейнер книги */
+.christmas-book-container {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+    min-height: 500px;
+}
+
+.book-sidebar-left,
+.book-sidebar-right {
+    width: 60px;
+    flex-shrink: 0;
+}
+
+.sidebar-decor {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+.sidebar-decor div {
+    font-size: 2rem;
+    animation: decorFloat 4s infinite ease-in-out;
+}
+
+.candle { animation-delay: 0s; color: var(--candle-glow); }
+.gift { animation-delay: 1s; color: var(--christmas-red); }
+.bell { animation-delay: 2s; color: var(--christmas-gold); }
+.tree { animation-delay: 0.5s; color: var(--christmas-green); }
+.star { animation-delay: 1.5s; color: var(--christmas-gold); }
+.snowman { animation-delay: 2.5s; color: white; }
+
+@keyframes decorFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.book-content-christmas {
+    flex: 1;
+    background: white;
+    border-radius: 15px;
+    padding: 3rem;
+    box-shadow: 
+        inset 0 0 20px rgba(0,0,0,0.1),
+        0 5px 15px rgba(0,0,0,0.1);
+    border: 2px solid var(--christmas-gold);
+    position: relative;
+    overflow: auto;
+    max-height: 800px;
+}
+
+/* Стили для текста книги */
+.content-wrapper {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.content-wrapper p {
+    margin-bottom: 1.5rem;
+    text-align: justify;
+    font-size: 1.1em;
+}
+
+.content-wrapper h1 {
+    color: var(--christmas-red);
+    margin: 2rem 0 1rem 0;
+    border-bottom: 3px solid var(--christmas-gold);
+    padding-bottom: 0.5rem;
+    font-size: 2em;
+}
+
+.content-wrapper h2 {
+    color: var(--christmas-green);
+    margin: 1.5rem 0 1rem 0;
+    border-left: 4px solid var(--christmas-red);
+    padding-left: 1rem;
+    font-size: 1.6em;
+}
+
+.content-wrapper h3 {
+    color: var(--christmas-red);
+    margin: 1rem 0;
+    font-size: 1.3em;
+}
+
+.content-wrapper blockquote {
+    border-left: 4px solid var(--christmas-green);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: var(--christmas-green);
+    background: rgba(46, 125, 50, 0.05);
+    border-radius: 0 10px 10px 0;
+}
+
+.content-wrapper img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1rem 0;
+    border: 2px solid var(--christmas-gold);
+    display: block;
+}
+
+/* Ночной режим */
+.night-mode-christmas {
+    background: #1a1a1a !important;
+    color: #e0e0e0 !important;
+}
+
+.night-mode-christmas .content-wrapper {
+    color: #e0e0e0 !important;
+}
+
+.night-mode-christmas .content-wrapper h1 {
+    color: #ff6b6b !important;
+}
+
+.night-mode-christmas .content-wrapper h2 {
+    color: #4ecdc4 !important;
+}
+
+.night-mode-christmas .content-wrapper blockquote {
+    color: #a8e6cf !important;
+    background: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Содержание отсутствует */
+.no-content-christmas {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--christmas-green);
+}
+
+.no-content-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    animation: bookFloat 3s infinite ease-in-out;
+}
+
+@keyframes bookFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.no-content-christmas h3 {
+    color: var(--christmas-red);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.christmas-hint {
+    color: var(--christmas-gold);
+    font-style: italic;
+    margin: 1rem 0;
+}
+
+.btn-christmas-edit {
+    background: linear-gradient(135deg, var(--christmas-red), #d32f2f);
+    color: white !important;
+    border: 3px solid var(--christmas-gold) !important;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-block;
+    margin: 1rem 0;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-christmas-edit:hover {
+    background: linear-gradient(135deg, #b71c1c, var(--christmas-red));
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(198, 40, 40, 0.3);
+}
+
+.suggested-books {
+    background: rgba(255, 215, 0, 0.1);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 2rem;
+    border: 2px dashed var(--christmas-gold);
+}
+
+.suggested-books h4 {
+    color: var(--christmas-red);
+    margin-bottom: 1rem;
+}
+
+.suggested-books ul {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.suggested-books li {
+    color: var(--christmas-green);
+    padding: 0.5rem 1rem;
+    background: white;
+    border-radius: 8px;
+    border-left: 4px solid var(--christmas-red);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Прогресс чтения */
+.christmas-progress {
+    background: linear-gradient(135deg, rgba(255, 248, 225, 0.9), rgba(255, 255, 255, 0.9));
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 3px solid var(--christmas-red);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.progress-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.progress-header h3 {
+    color: var(--christmas-red);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.progress-header p {
+    color: var(--christmas-green);
+    margin: 0;
+}
+
+.christmas-progress-bar {
+    margin: 2rem 0;
+}
+
+.progress-track {
+    height: 12px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid var(--christmas-gold);
+    position: relative;
+}
+
+.progress-fill-christmas {
+    height: 100%;
+    background: linear-gradient(90deg, var(--christmas-red), var(--christmas-green), var(--christmas-gold));
+    width: 0%;
+    transition: width 0.5s ease;
+    border-radius: 6px;
+    position: relative;
+}
+
+.progress-fill-christmas::after {
+    content: "🎄";
+    position: absolute;
+    right: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    animation: sledMove 2s infinite linear;
+}
+
+@keyframes sledMove {
+    0% { transform: translateY(-50%) translateX(0) rotate(0deg); }
+    25% { transform: translateY(-50%) translateX(5px) rotate(10deg); }
+    75% { transform: translateY(-50%) translateX(-5px) rotate(-10deg); }
+    100% { transform: translateY(-50%) translateX(0) rotate(0deg); }
+}
+
+.progress-markers {
+    position: absolute;
+    top: -25px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.marker {
+    position: absolute;
+    color: var(--christmas-green);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transform: translateX(-50%);
+}
+
+.progress-info-christmas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.progress-stats {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.progress-stats span {
+    color: var(--christmas-red);
+    font-size: 1rem;
+}
+
+.progress-stats strong {
+    color: var(--christmas-green);
+    font-size: 1.2rem;
+}
+
+.progress-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-christmas-complete {
+    background: linear-gradient(135deg, var(--christmas-green), #2e7d32);
+    color: white !important;
+    border: 2px solid var(--christmas-gold) !important;
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-christmas-complete:hover {
+    background: linear-gradient(135deg, #1b5e20, var(--christmas-green));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+}
+
+.btn-christmas-break {
+    background: linear-gradient(135deg, var(--christmas-gold), #ffc107);
+    color: var(--christmas-red) !important;
+    border: 2px solid white !important;
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-christmas-break:hover {
+    background: linear-gradient(135deg, #ffc107, var(--christmas-gold));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+}
+
+.reading-tips {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px dashed var(--christmas-gold);
+}
+
+.tip {
+    background: rgba(255, 215, 0, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    color: var(--christmas-green);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tip i {
+    color: var(--christmas-red);
+}
+
+/* Навигация */
+.christmas-navigation {
+    background: linear-gradient(135deg, var(--christmas-red), #d32f2f);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-top: 2rem;
+    border: 3px solid var(--christmas-gold);
+    color: white;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.btn-christmas-back {
+    background: white;
+    color: var(--christmas-red) !important;
+    border: 3px solid var(--christmas-gold) !important;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-christmas-back:hover {
+    background: var(--christmas-gold);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+}
+
+.christmas-form {
+    display: inline;
+}
+
+.btn-christmas-finish {
+    background: linear-gradient(135deg, var(--christmas-green), #2e7d32);
+    color: white !important;
+    border: 3px solid var(--christmas-gold) !important;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-christmas-finish:hover {
+    background: linear-gradient(135deg, #1b5e20, var(--christmas-green));
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+}
+
+.btn-christmas-share {
+    background: linear-gradient(135deg, #2196f3, #0d47a1);
+    color: white !important;
+    border: 3px solid var(--christmas-gold) !important;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-christmas-share:hover {
+    background: linear-gradient(135deg, #0d47a1, #2196f3);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+}
+
+.christmas-wishes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    border: 2px solid var(--christmas-gold);
+}
+
+.wish-icon {
+    font-size: 2rem;
+    animation: wishBounce 2s infinite;
+}
+
+@keyframes wishBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.wish-text {
+    text-align: center;
+    flex: 1;
+}
+
+.wish-text strong {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.wish-text p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.9rem;
+}
+
+/* Камин */
+.christmas-fireplace {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 300px;
+    height: 200px;
+    background: linear-gradient(135deg, #8d6e63, #5d4037);
+    border-radius: 20px;
+    padding: 1rem;
+    border: 3px solid var(--christmas-gold);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 1000;
+    display: none;
+    animation: fireplaceAppear 0.5s ease-out;
+}
+
+@keyframes fireplaceAppear {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.fireplace-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.fireplace-mantel {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.mantel-decor {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1.5rem;
+    animation: decorTwinkle 2s infinite;
+}
+
+@keyframes decorTwinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.fireplace-fire {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    animation: fireFlicker 1s infinite alternate;
+}
+
+@keyframes fireFlicker {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+.flame {
+    font-size: 2rem;
+    animation: flameMove 1.5s infinite alternate;
+}
+
+.flame-1 { animation-delay: 0s; color: #ff6f00; }
+.flame-2 { animation-delay: 0.5s; color: #ff9800; }
+.flame-3 { animation-delay: 1s; color: #ffb300; }
+
+@keyframes flameMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-5px); }
+}
+
+.fireplace-logs {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+}
+
+/* Снегопад */
+.christmas-snowfall {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+}
+
+.snowflake-item {
+    position: absolute;
+    color: white;
+    font-size: 1rem;
+    animation: snowFall linear infinite;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    user-select: none;
+}
+
+@keyframes snowFall {
+    to { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .christmas-book-container {
+        flex-direction: column;
+    }
+    
+    .book-sidebar-left,
+    .book-sidebar-right {
+        width: 100%;
+        height: 60px;
+    }
+    
+    .sidebar-decor {
+        flex-direction: row;
+        justify-content: center;
+        top: 0;
+    }
+    
+    .book-content-christmas {
+        max-height: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .read-book-christmas {
+        padding: 1rem;
+    }
+    
+    .christmas-book-header {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+    
+    .book-cover-christmas {
+        width: 150px;
+        height: 225px;
+    }
+    
+    .christmas-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn-christmas-control {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+    
+    .book-content-christmas {
+        padding: 1.5rem;
+    }
+    
+    .content-wrapper {
+        font-size: 1rem;
+    }
+    
+    .progress-info-christmas {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .nav-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .christmas-fireplace {
+        width: 250px;
+        height: 150px;
+        right: 10px;
+        bottom: 10px;
+    }
+    
+    .christmas-wishes {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .christmas-book-title {
+        font-size: 1.5rem;
+    }
+    
+    .book-meta-christmas p {
+        font-size: 0.9rem;
+    }
+    
+    .content-wrapper {
+        font-size: 0.9rem;
+    }
+    
+    .content-wrapper h1 {
+        font-size: 1.5em;
+    }
+    
+    .content-wrapper h2 {
+        font-size: 1.3em;
+    }
+    
+    .progress-stats {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+    }
+    
+    .christmas-fireplace {
+        width: 200px;
+        height: 120px;
+    }
+    
+    .flame {
+        font-size: 1.5rem;
+    }
+}
+</style>
+
+<script>
+// Переменные для управления чтением
+let fontSize = 100;
+let nightMode = false;
+let snowActive = false;
+let fireplaceActive = false;
+let snowflakes = [];
+
+// Новогодние функции
+function toggleNightMode() {
+    nightMode = !nightMode;
+    const content = document.getElementById('bookContent');
+    
+    if (nightMode) {
+        content.classList.add('night-mode-christmas');
+        document.querySelector('.read-book-christmas').style.background = 
+            'linear-gradient(145deg, #1a1a1a, #2c3e50)';
+        console.log('🌙 Ночной режим включен');
+    } else {
+        content.classList.remove('night-mode-christmas');
+        document.querySelector('.read-book-christmas').style.background = 
+            'linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 248, 225, 0.95))';
+        console.log('☀️ Ночной режим выключен');
+    }
+}
+
+function increaseFontSize() {
+    if (fontSize < 200) {
+        fontSize += 10;
+        document.querySelector('.content-wrapper').style.fontSize = fontSize + '%';
+        createFontEffect('🔠');
+    }
+}
+
+function decreaseFontSize() {
+    if (fontSize > 70) {
+        fontSize -= 10;
+        document.querySelector('.content-wrapper').style.fontSize = fontSize + '%';
+        createFontEffect('🔡');
+    }
+}
+
+function toggleSnow() {
+    snowActive = !snowActive;
+    const snowfall = document.getElementById('snowfall');
+    const btn = document.querySelector('.btn-christmas-snow');
+    
+    if (snowActive) {
+        snowfall.style.display = 'block';
+        btn.innerHTML = '<i class="fas fa-snowflake"></i> ❄️ Выключить снег';
+        startSnowfall();
+        console.log('❄️ Снегопад включен');
+    } else {
+        snowfall.style.display = 'none';
+        btn.innerHTML = '<i class="fas fa-snowflake"></i> ❄️ Снегопад';
+        stopSnowfall();
+        console.log('❄️ Снегопад выключен');
+    }
+}
+
+function toggleFireplace() {
+    fireplaceActive = !fireplaceActive;
+    const fireplace = document.getElementById('fireplace');
+    const btn = document.querySelector('.btn-christmas-fire');
+    
+    if (fireplaceActive) {
+        fireplace.style.display = 'block';
+        btn.innerHTML = '<i class="fas fa-fire"></i> 🔥 Выключить камин';
+        createFireplaceSound();
+        console.log('🔥 Камин включен');
+    } else {
+        fireplace.style.display = 'none';
+        btn.innerHTML = '<i class="fas fa-fire"></i> 🔥 Камин';
+        console.log('🔥 Камин выключен');
+    }
+}
+
+function printBook() {
+    console.log('🖨️ Печать книги...');
+    window.print();
+}
+
+function shareBook() {
+    if (navigator.share) {
+        navigator.share({
+            title: '{{ book.title }} - Новогодняя Библиотека',
+            text: 'Я читаю "{{ book.title }}" в новогодней библиотеке! Присоединяйтесь! 📚🎄',
+            url: window.location.href,
+        })
+        .then(() => console.log('📤 Успешный шаринг'))
+        .catch(error => console.log('Ошибка шаринга:', error));
+    } else {
+        // Fallback для браузеров без поддержки Web Share API
+        navigator.clipboard.writeText(window.location.href)
+            .then(() => {
+                alert('📋 Ссылка скопирована в буфер обмена! Поделитесь ею с друзьями!');
+                console.log('📋 Ссылка скопирована');
+            })
+            .catch(err => {
+                console.error('Ошибка копирования:', err);
+                prompt('Скопируйте эту ссылку:', window.location.href);
+            });
+    }
+}
+
+function markAsRead() {
+    const progress = getReadingProgress();
+    if (progress >= 90) {
+        if (confirm('🎯 Завершить чтение этой книги?')) {
+            celebrateCompletion();
+            setTimeout(() => {
+                window.location.href = `/book/{{ book.id }}/update-status?read_status=read`;
+            }, 2000);
+        }
+    } else {
+        alert(`📖 Рекомендуем дочитать до конца! Сейчас прочитано ${Math.round(progress)}%`);
+    }
+}
+
+function takeBreak() {
+    const breakDuration = 5; // 5 минут
+    alert(`☕ Отличная идея! Сделайте перерыв на ${breakDuration} минут.\n\n🎄 Выпейте горячего какао и вернитесь к чтению обновленными!`);
+    console.log('☕ Перерыв активирован');
+    
+    // Создаем анимацию перерыва
+    createBreakAnimation();
+}
+
+function createBreakAnimation() {
+    const breakEl = document.createElement('div');
+    breakEl.className = 'break-animation';
+    breakEl.innerHTML = '☕✨';
+    breakEl.style.position = 'fixed';
+    breakEl.style.top = '50%';
+    breakEl.style.left = '50%';
+    breakEl.style.transform = 'translate(-50%, -50%)';
+    breakEl.style.fontSize = '4rem';
+    breakEl.style.zIndex = '10000';
+    breakEl.style.animation = 'breakFade 2s forwards';
+    
+    document.body.appendChild(breakEl);
+    
+    setTimeout(() => breakEl.remove(), 2000);
+    
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes breakFade {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+function createFontEffect(icon) {
+    const effect = document.createElement('div');
+    effect.className = 'font-effect';
+    effect.innerHTML = icon;
+    effect.style.position = 'fixed';
+    effect.style.top = '100px';
+    effect.style.right = '100px';
+    effect.style.fontSize = '2rem';
+    effect.style.zIndex = '10000';
+    effect.style.animation = 'fontEffect 1s forwards';
+    
+    document.body.appendChild(effect);
+    
+    setTimeout(() => effect.remove(), 1000);
+    
+    if (!document.querySelector('style[data-font-effect]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-font-effect', 'true');
+        style.textContent = `
+            @keyframes fontEffect {
+                0% { opacity: 0; transform: translateY(-20px); }
+                50% { opacity: 1; transform: translateY(0); }
+                100% { opacity: 0; transform: translateY(20px); }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function startSnowfall() {
+    const snowfall = document.getElementById('snowfall');
+    
+    function createSnowflake() {
+        if (!snowActive) return;
+        
+        const snowflake = document.createElement('div');
+        snowflake.className = 'snowflake-item';
+        snowflake.innerHTML = Math.random() > 0.5 ? '❄' : '❅';
+        snowflake.style.left = Math.random() * 100 + 'vw';
+        snowflake.style.fontSize = Math.random() * 20 + 10 + 'px';
+        snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+        snowflake.style.animationDuration = Math.random() * 5 + 3 + 's';
+        snowflake.style.animationDelay = Math.random() * 2 + 's';
+        
+        snowfall.appendChild(snowflake);
+        snowflakes.push(snowflake);
+        
+        // Удаляем снежинку после завершения анимации
+        setTimeout(() => {
+            if (snowflake.parentNode) {
+                snowflake.remove();
+                snowflakes = snowflakes.filter(s => s !== snowflake);
+            }
+        }, 10000);
+    }
+    
+    // Создаем снежинки каждые 200мс
+    snowInterval = setInterval(createSnowflake, 200);
+    createSnowflake(); // Первая снежинка
+    
+    // Останавливаем на мобильных для производительности
+    if (/Mobi|Android/i.test(navigator.userAgent)) {
+        clearInterval(snowInterval);
+        setInterval(createSnowflake, 500);
+    }
+}
+
+function stopSnowfall() {
+    snowflakes.forEach(snowflake => {
+        if (snowflake.parentNode) {
+            snowflake.remove();
+        }
+    });
+    snowflakes = [];
+}
+
+function createFireplaceSound() {
+    // Можно добавить звук трескающегося огня
+    console.log('🔥 Треск камина...');
+    
+    // Периодический звук
+    setInterval(() => {
+        if (fireplaceActive) {
+            console.log('🔥 Треск...');
+        }
+    }, 3000);
+}
+
+function getReadingProgress() {
+    const content = document.getElementById('bookContent');
+    const windowHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    return Math.min(100, (scrollTop + windowHeight) / documentHeight * 100);
+}
+
+function updateProgress() {
+    const progress = getReadingProgress();
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    
+    // Обновляем прогресс-бар
+    progressFill.style.width = progress + '%';
+    progressText.innerHTML = `Прогресс чтения: <strong>${Math.round(progress)}%</strong>`;
+    
+    // Обновляем другие статистики
+    updateReadingStats(progress);
+    
+    // Создаем эффекты при достижении вех
+    checkMilestones(progress);
+}
+
+function updateReadingStats(progress) {
+    // Предполагаем, что книга имеет 300 страниц
+    const totalPages = 300;
+    const pagesRead = Math.round(totalPages * progress / 100);
+    
+    // Рассчитываем оставшееся время (предполагаем скорость 1 страница в минуту)
+    const pagesRemaining = totalPages - pagesRead;
+    const hours = Math.floor(pagesRemaining / 60);
+    const minutes = pagesRemaining % 60;
+    
+    const pagesEl = document.getElementById('pagesRead');
+    const timeEl = document.getElementById('timeRemaining');
+    
+    pagesEl.innerHTML = `Прочитано страниц: <strong>${pagesRead}</strong>`;
+    timeEl.innerHTML = `Осталось времени: <strong>${hours}ч ${minutes}м</strong>`;
+}
+
+function checkMilestones(progress) {
+    const milestones = [25, 50, 75, 90, 100];
+    const currentMilestone = Math.floor(progress / 25) * 25;
+    
+    if (milestones.includes(currentMilestone) && !window[`milestone${currentMilestone}`]) {
+        window[`milestone${currentMilestone}`] = true;
+        celebrateMilestone(currentMilestone);
+    }
+}
+
+function celebrateMilestone(milestone) {
+    console.log(`🎉 Достигнут рубеж ${milestone}%!`);
+    
+    // Создаем праздничные эффекты
+    for (let i = 0; i < 10; i++) {
+        setTimeout(() => createConfetti(), i * 100);
+    }
+    
+    // Показываем поздравление
+    const milestoneMsg = {
+        25: '🎯 Отличное начало! Вы прошли четверть книги!',
+        50: '📖 Полпути пройдено! Продолжайте в том же духе!',
+        75: '🚀 Почти у цели! Осталось совсем немного!',
+        90: '🏁 Финальный рывок! Вы молодец!',
+        100: '🎊 Поздравляем! Книга прочитана!'
+    };
+    
+    if (milestoneMsg[milestone]) {
+        setTimeout(() => {
+            alert(milestoneMsg[milestone]);
+        }, 500);
+    }
+}
+
+function celebrateCompletion() {
+    // Большой фейерверк при завершении
+    for (let i = 0; i < 50; i++) {
+        setTimeout(() => createConfetti(), i * 50);
+    }
+    
+    // Создаем баннер завершения
+    const banner = document.createElement('div');
+    banner.className = 'completion-banner';
+    banner.innerHTML = `
+        <div class="banner-content">
+            <div class="banner-icon">🎊</div>
+            <div class="banner-text">
+                <h3>Поздравляем!</h3>
+                <p>Вы завершили чтение книги "{{ book.title }}"!</p>
+            </div>
+            <div class="banner-icon">🎉</div>
+        </div>
+    `;
+    
+    banner.style.position = 'fixed';
+    banner.style.top = '50%';
+    banner.style.left = '50%';
+    banner.style.transform = 'translate(-50%, -50%)';
+    banner.style.zIndex = '10001';
+    banner.style.background = 'linear-gradient(135deg, var(--christmas-red), var(--christmas-green))';
+    banner.style.color = 'white';
+    banner.style.padding = '2rem';
+    banner.style.borderRadius = '20px';
+    banner.style.border = '4px solid var(--christmas-gold)';
+    banner.style.boxShadow = '0 0 50px rgba(0,0,0,0.5)';
+    
+    document.body.appendChild(banner);
+    
+    // Убираем баннер через 3 секунды
+    setTimeout(() => {
+        banner.style.opacity = '0';
+        banner.style.transform = 'translate(-50%, -50%) scale(0.5)';
+        setTimeout(() => banner.remove(), 500);
+    }, 3000);
+}
+
+function createConfetti() {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.innerHTML = ['✨', '🎊', '🎉', '🌟', '💫'][Math.floor(Math.random() * 5)];
+    confetti.style.position = 'fixed';
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.top = '-50px';
+    confetti.style.fontSize = Math.random() * 30 + 20 + 'px';
+    confetti.style.zIndex = '10000';
+    confetti.style.animation = `confettiFall ${Math.random() * 2 + 1}s forwards`;
+    
+    document.body.appendChild(confetti);
+    
+    setTimeout(() => confetti.remove(), 3000);
+}
+
+// Добавляем стили для конфетти
+const confettiStyle = document.createElement('style');
+confettiStyle.textContent = `
+    @keyframes confettiFall {
+        0% { 
+            transform: translateY(0) rotate(0deg); 
+            opacity: 1; 
+        }
+        100% { 
+            transform: translateY(100vh) rotate(720deg); 
+            opacity: 0; 
+        }
+    }
+`;
+document.head.appendChild(confettiStyle);
+
+// Инициализация
+document.addEventListener('DOMContentLoaded', function() {
+    // Запускаем отслеживание прогресса
+    updateProgress();
+    window.addEventListener('scroll', updateProgress);
+    
+    // Добавляем обработчики для изображений
+    document.querySelectorAll('.content-wrapper img').forEach(img => {
+        img.addEventListener('click', function() {
+            this.classList.toggle('expanded');
+        });
+    });
+    
+    // Новогоднее приветствие в консоли
+    console.log('%c📖 С Новогодним чтением! 🎄', 'font-size: 18px; color: #c62828; font-weight: bold;');
+    console.log('%cПусть эта книга принесет вам праздничное настроение! ✨', 'font-size: 14px; color: #2e7d32;');
+    
+    // Автоматически включаем снегопад на 10 секунд при загрузке
+    setTimeout(() => {
+        if (!snowActive) {
+            toggleSnow();
+            setTimeout(() => {
+                if (snowActive) toggleSnow();
+            }, 10000);
+        }
+    }, 1000);
+});
+</script>
+{% endblock %}

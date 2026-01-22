@@ -1,0 +1,1250 @@
+{% extends "base.html" %}
+
+{% block title %}🎅 Вход в новогоднюю библиотеку 🎄{% endblock %}
+
+{% block content %}
+<div class="christmas-auth-container">
+    <!-- Новогодний фон с анимацией -->
+    <div class="christmas-background">
+        <div class="snowflakes">
+            {% for i in range(50) %}
+            <div class="snowflake">❄</div>
+            {% endfor %}
+        </div>
+        <div class="christmas-lights">
+            {% for i in range(20) %}
+            <div class="light"></div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Основная форма входа -->
+    <div class="christmas-auth-form">
+        <!-- Новогодний баннер -->
+        <div class="christmas-banner">
+            <div class="banner-icon-left">🎅</div>
+            <div class="banner-content">
+                <h1>🎄 Новогодний вход 🎄</h1>
+                <p class="banner-subtitle">Добро пожаловать в праздничную библиотеку!</p>
+            </div>
+            <div class="banner-icon-right">📚</div>
+        </div>
+        
+        <!-- Форма входа -->
+        <div class="form-christmas-card">
+            <div class="form-header">
+                <h2><i class="fas fa-key"></i> 🔑 Вход в систему</h2>
+                <p class="form-description">
+                    Войдите, чтобы получить доступ к новогодним книгам и подаркам!
+                </p>
+            </div>
+            
+            <form method="post" action="/login" class="christmas-form">
+                <div class="form-group-christmas">
+                    <div class="input-label">
+                        <i class="fas fa-envelope"></i> 📧 Email
+                    </div>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <input type="email" 
+                               id="email" 
+                               name="email" 
+                               required
+                               placeholder="your.email@library.com"
+                               class="christmas-input">
+                        <div class="input-decoration">✉️</div>
+                    </div>
+                </div>
+                
+                <div class="form-group-christmas">
+                    <div class="input-label">
+                        <i class="fas fa-lock"></i> 🔒 Пароль
+                    </div>
+                    <div class="input-wrapper">
+                        <div class="input-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <input type="password" 
+                               id="password" 
+                               name="password" 
+                               required
+                               placeholder="Ваш пароль"
+                               class="christmas-input">
+                        <div class="input-decoration">🎁</div>
+                    </div>
+                    <div class="password-hint">
+                        <i class="fas fa-info-circle"></i> Используйте надежный пароль
+                    </div>
+                </div>
+                
+                <!-- Новогодняя кнопка входа -->
+                <div class="form-actions-christmas">
+                    <button type="submit" class="btn-christmas-login">
+                        <div class="btn-content">
+                            <div class="btn-icon">🎄</div>
+                            <div class="btn-text">Войти в библиотеку</div>
+                            <div class="btn-sparkles">✨</div>
+                        </div>
+                        <div class="btn-effect"></div>
+                    </button>
+                    
+                    <!-- Альтернативные кнопки -->
+                    <div class="alternative-actions">
+                        <a href="/" class="btn-christmas-secondary">
+                            <i class="fas fa-home"></i> 🏠 На главную
+                        </a>
+                        <a href="/register" class="btn-christmas-register">
+                            <i class="fas fa-user-plus"></i> 🎅 Зарегистрироваться
+                        </a>
+                    </div>
+                </div>
+            </form>
+            
+            <!-- Новогодние советы -->
+            <div class="christmas-tips">
+                <div class="tip-card">
+                    <div class="tip-icon">📚</div>
+                    <div class="tip-content">
+                        <h4>Совет от Санты:</h4>
+                        <p>Войдите, чтобы получить доступ к эксклюзивным новогодним книгам и праздничным рекомендациям!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Информация о тестовом аккаунте -->
+            <div class="test-account-christmas">
+                <div class="test-header">
+                    <i class="fas fa-gift"></i> 🎁 Тестовый доступ
+                </div>
+                <div class="test-details">
+                    <p class="test-title">Для быстрого входа используйте:</p>
+                    <div class="account-details">
+                        <div class="account-item">
+                            <span class="account-label">🎅 Администратор:</span>
+                            <span class="account-value">
+                                <strong>Email:</strong> admin@library.com<br>
+                                <strong>Пароль:</strong> admin123
+                            </span>
+                        </div>
+                        <div class="account-hint">
+                            <i class="fas fa-star"></i> Тестовый аккаунт имеет полные права администратора
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Новогоднее поздравление -->
+            <div class="christmas-greeting">
+                <div class="greeting-content">
+                    <div class="greeting-icon">🎄</div>
+                    <div class="greeting-text">
+                        <h3>С наступающим Новым Годом!</h3>
+                        <p>Желаем вам уютного чтения и интересных книг в новом году! 📚✨</p>
+                    </div>
+                    <div class="greeting-icon">🎅</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Анимированные подарки -->
+        <div class="floating-gifts">
+            <div class="gift gift-1">🎁</div>
+            <div class="gift gift-2">📚</div>
+            <div class="gift gift-3">🎄</div>
+            <div class="gift gift-4">✨</div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Новогодние переменные */
+:root {
+    --christmas-red: #c62828;
+    --christmas-green: #2e7d32;
+    --christmas-gold: #ffd700;
+    --christmas-silver: #e0e0e0;
+    --winter-blue: #0d47a1;
+    --snow-white: #f8f9fa;
+    --candy-cane: #ff6b6b;
+}
+
+/* Основной контейнер */
+.christmas-auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a237e 0%, #0d47a1 50%, #004d40 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Анимированный фон */
+.christmas-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Снежинки */
+.snowflakes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.snowflake {
+    position: absolute;
+    color: var(--christmas-silver);
+    font-size: 1.5rem;
+    animation: snowFall 10s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes snowFall {
+    0% { 
+        transform: translateY(-100px) rotate(0deg); 
+        opacity: 0; 
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { 
+        transform: translateY(100vh) rotate(360deg); 
+        opacity: 0; 
+    }
+}
+
+/* Гирлянды */
+.christmas-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.light {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    animation: lightBlink 2s infinite alternate;
+}
+
+.light:nth-child(odd) {
+    background-color: var(--christmas-red);
+    animation-delay: 0s;
+}
+
+.light:nth-child(even) {
+    background-color: var(--christmas-green);
+    animation-delay: 1s;
+}
+
+@keyframes lightBlink {
+    0% { opacity: 0.3; box-shadow: 0 0 5px currentColor; }
+    100% { opacity: 1; box-shadow: 0 0 20px currentColor; }
+}
+
+/* Основная форма */
+.christmas-auth-form {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    animation: formAppear 0.8s ease-out;
+}
+
+@keyframes formAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Баннер */
+.christmas-banner {
+    background: linear-gradient(90deg, var(--christmas-red), var(--christmas-green), var(--christmas-gold));
+    border-radius: 20px 20px 0 0;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    border: 3px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.christmas-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: bannerShine 3s infinite;
+}
+
+@keyframes bannerShine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.banner-icon-left,
+.banner-icon-right {
+    font-size: 2.5rem;
+    animation: iconFloat 3s infinite ease-in-out;
+}
+
+.banner-icon-left { animation-delay: 0s; }
+.banner-icon-right { animation-delay: 1.5s; }
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(10deg); }
+}
+
+.banner-content h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.banner-subtitle {
+    margin: 0.5rem 0 0;
+    color: var(--christmas-gold);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Карточка формы */
+.form-christmas-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 0 0 20px 20px;
+    padding: 2.5rem;
+    border: 3px solid var(--christmas-gold);
+    border-top: none;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.form-header h2 {
+    color: var(--christmas-red);
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.form-description {
+    color: var(--christmas-green);
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+/* Форма */
+.christmas-form {
+    margin-bottom: 2rem;
+}
+
+.form-group-christmas {
+    margin-bottom: 1.5rem;
+}
+
+.input-label {
+    color: var(--christmas-red);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 1rem;
+    color: var(--christmas-green);
+    font-size: 1.2rem;
+    z-index: 1;
+}
+
+.christmas-input {
+    width: 100%;
+    padding: 1rem 1rem 1rem 3rem;
+    border: 2px solid var(--christmas-gold);
+    border-radius: 12px;
+    background: white;
+    color: var(--christmas-green);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.christmas-input:focus {
+    outline: none;
+    border-color: var(--christmas-red);
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.2), inset 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.christmas-input::placeholder {
+    color: #ccc;
+}
+
+.input-decoration {
+    position: absolute;
+    right: 1rem;
+    font-size: 1.2rem;
+    color: var(--christmas-green);
+    animation: decorationSpin 4s infinite linear;
+}
+
+@keyframes decorationSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.password-hint {
+    color: var(--christmas-green);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.8;
+}
+
+/* Кнопка входа */
+.form-actions-christmas {
+    margin-top: 2.5rem;
+}
+
+.btn-christmas-login {
+    width: 100%;
+    background: linear-gradient(135deg, var(--christmas-red), #d32f2f);
+    color: white;
+    border: 3px solid var(--christmas-gold);
+    padding: 1.2rem;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    margin-bottom: 1.5rem;
+}
+
+.btn-christmas-login:hover {
+    background: linear-gradient(135deg, #b71c1c, var(--christmas-red));
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(198, 40, 40, 0.4);
+}
+
+.btn-christmas-login:active {
+    transform: translateY(-1px);
+}
+
+.btn-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-icon {
+    font-size: 1.5rem;
+    animation: btnIconFloat 2s infinite ease-in-out;
+}
+
+@keyframes btnIconFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.1); }
+}
+
+.btn-sparkles {
+    animation: sparkle 1.5s infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.btn-effect {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: btnShine 3s infinite;
+}
+
+@keyframes btnShine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Альтернативные кнопки */
+.alternative-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.btn-christmas-secondary,
+.btn-christmas-register {
+    flex: 1;
+    text-align: center;
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-christmas-secondary {
+    background: linear-gradient(135deg, var(--christmas-green), #2e7d32);
+    color: white;
+    border: 2px solid var(--christmas-gold);
+}
+
+.btn-christmas-secondary:hover {
+    background: linear-gradient(135deg, #1b5e20, var(--christmas-green));
+    transform: translateY(-2px);
+}
+
+.btn-christmas-register {
+    background: linear-gradient(135deg, var(--christmas-gold), #ffc107);
+    color: var(--christmas-red);
+    border: 2px solid var(--christmas-red);
+}
+
+.btn-christmas-register:hover {
+    background: linear-gradient(135deg, #ffc107, var(--christmas-gold));
+    transform: translateY(-2px);
+}
+
+/* Советы */
+.christmas-tips {
+    margin: 2rem 0;
+}
+
+.tip-card {
+    background: linear-gradient(135deg, rgba(255, 248, 225, 0.8), rgba(255, 248, 225, 0.9));
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid var(--christmas-gold);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    animation: tipPulse 3s infinite alternate;
+}
+
+@keyframes tipPulse {
+    0% { transform: scale(1); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    100% { transform: scale(1.01); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+}
+
+.tip-icon {
+    font-size: 2.5rem;
+    animation: tipIconFloat 3s infinite ease-in-out;
+}
+
+@keyframes tipIconFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(10deg); }
+}
+
+.tip-content h4 {
+    color: var(--christmas-red);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.tip-content p {
+    color: var(--christmas-green);
+    font-size: 0.95rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Тестовый аккаунт */
+.test-account-christmas {
+    background: linear-gradient(135deg, rgba(198, 40, 40, 0.1), rgba(46, 125, 50, 0.1));
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px dashed var(--christmas-gold);
+    margin: 2rem 0;
+}
+
+.test-header {
+    color: var(--christmas-red);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.test-title {
+    color: var(--christmas-green);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.account-details {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem;
+    border: 1px solid var(--christmas-gold);
+}
+
+.account-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.account-label {
+    color: var(--christmas-red);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.account-value {
+    color: var(--christmas-green);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.account-hint {
+    color: var(--christmas-gold);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-style: italic;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--christmas-gold);
+}
+
+/* Поздравление */
+.christmas-greeting {
+    background: linear-gradient(135deg, var(--christmas-red), #d32f2f);
+    border-radius: 15px;
+    padding: 1.5rem;
+    color: white;
+    margin-top: 2rem;
+    border: 2px solid var(--christmas-gold);
+}
+
+.greeting-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.greeting-icon {
+    font-size: 2rem;
+    animation: greetingIconFloat 3s infinite ease-in-out;
+}
+
+.greeting-icon:nth-child(1) { animation-delay: 0s; }
+.greeting-icon:nth-child(3) { animation-delay: 1.5s; }
+
+@keyframes greetingIconFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.greeting-text {
+    text-align: center;
+    flex: 1;
+    min-width: 200px;
+}
+
+.greeting-text h3 {
+    color: var(--christmas-gold);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.greeting-text p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.95rem;
+}
+
+/* Летающие подарки */
+.floating-gifts {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.gift {
+    position: absolute;
+    font-size: 2rem;
+    animation: giftFloat 15s infinite linear;
+    opacity: 0.6;
+}
+
+.gift-1 {
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 20s;
+}
+
+.gift-2 {
+    left: 30%;
+    animation-delay: 5s;
+    animation-duration: 18s;
+}
+
+.gift-3 {
+    left: 50%;
+    animation-delay: 10s;
+    animation-duration: 22s;
+}
+
+.gift-4 {
+    left: 70%;
+    animation-delay: 15s;
+    animation-duration: 25s;
+}
+
+@keyframes giftFloat {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .christmas-auth-container {
+        padding: 10px;
+    }
+    
+    .christmas-banner {
+        padding: 1rem;
+        gap: 1rem;
+        flex-direction: column;
+    }
+    
+    .banner-icon-left,
+    .banner-icon-right {
+        font-size: 2rem;
+    }
+    
+    .banner-content h1 {
+        font-size: 1.5rem;
+    }
+    
+    .form-christmas-card {
+        padding: 1.5rem;
+    }
+    
+    .alternative-actions {
+        flex-direction: column;
+    }
+    
+    .greeting-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .gift {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .christmas-banner {
+        padding: 0.8rem;
+    }
+    
+    .banner-content h1 {
+        font-size: 1.3rem;
+    }
+    
+    .form-header h2 {
+        font-size: 1.3rem;
+    }
+    
+    .form-christmas-card {
+        padding: 1rem;
+    }
+    
+    .btn-christmas-login {
+        padding: 1rem;
+    }
+}
+</style>
+
+<script>
+// Новогодние эффекты для страницы входа
+document.addEventListener('DOMContentLoaded', function() {
+    // Анимация снежинок
+    initSnowflakes();
+    
+    // Эффект при наведении на поля ввода
+    initInputEffects();
+    
+    // Анимация кнопки входа
+    initLoginButton();
+    
+    // Новогодние звуки
+    initChristmasSounds();
+    
+    // Показать новогоднее сообщение
+    showChristmasMessage();
+});
+
+function initSnowflakes() {
+    const snowflakes = document.querySelectorAll('.snowflake');
+    snowflakes.forEach((flake, index) => {
+        flake.style.left = Math.random() * 100 + '%';
+        flake.style.animationDelay = Math.random() * 10 + 's';
+        flake.style.fontSize = Math.random() * 15 + 10 + 'px';
+        flake.style.opacity = Math.random() * 0.5 + 0.2;
+    });
+}
+
+function initInputEffects() {
+    const inputs = document.querySelectorAll('.christmas-input');
+    
+    inputs.forEach(input => {
+        // Эффект при фокусе
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'scale(1.02)';
+            
+            // Создаем эффект снежинок
+            createInputSnowflakes(this.parentElement);
+        });
+        
+        // Эффект при потере фокуса
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'scale(1)';
+        });
+        
+        // Эффект при вводе
+        input.addEventListener('input', function() {
+            if (this.value.length > 0) {
+                this.style.borderColor = 'var(--christmas-green)';
+            }
+        });
+    });
+}
+
+function createInputSnowflakes(element) {
+    for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+            const snowflake = document.createElement('div');
+            snowflake.innerHTML = '❄';
+            snowflake.style.position = 'absolute';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.top = '-20px';
+            snowflake.style.fontSize = '1rem';
+            snowflake.style.opacity = '0.7';
+            snowflake.style.animation = 'inputSnowflakeFall 1s linear forwards';
+            snowflake.style.pointerEvents = 'none';
+            snowflake.style.zIndex = '100';
+            
+            element.appendChild(snowflake);
+            
+            setTimeout(() => {
+                if (snowflake.parentNode) {
+                    snowflake.remove();
+                }
+            }, 1000);
+        }, i * 200);
+    }
+    
+    // Добавляем анимацию для снежинок
+    if (!document.querySelector('style[data-input-snowflakes]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-input-snowflakes', 'true');
+        style.textContent = `
+            @keyframes inputSnowflakeFall {
+                0% { 
+                    transform: translateY(0) rotate(0deg); 
+                    opacity: 0; 
+                }
+                20% { opacity: 1; }
+                80% { opacity: 1; }
+                100% { 
+                    transform: translateY(50px) rotate(180deg); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function initLoginButton() {
+    const loginBtn = document.querySelector('.btn-christmas-login');
+    
+    if (loginBtn) {
+        loginBtn.addEventListener('mouseenter', function() {
+            createSparkleEffect(this);
+        });
+        
+        loginBtn.addEventListener('click', function(e) {
+            // Добавляем эффект клика
+            createClickEffect(e);
+            
+            // Показываем новогоднее сообщение
+            setTimeout(() => {
+                console.log('%c🎄 Входим в новогоднюю библиотеку! 🎅', 
+                    'font-size: 16px; color: #c62828; font-weight: bold;');
+            }, 500);
+        });
+    }
+}
+
+function createSparkleEffect(element) {
+    const rect = element.getBoundingClientRect();
+    
+    for (let i = 0; i < 5; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.innerHTML = '✨';
+        sparkle.style.position = 'fixed';
+        sparkle.style.left = rect.left + Math.random() * rect.width + 'px';
+        sparkle.style.top = rect.top + Math.random() * rect.height + 'px';
+        sparkle.style.fontSize = '1rem';
+        sparkle.style.zIndex = '10000';
+        sparkle.style.animation = 'sparkleFly 1s forwards';
+        sparkle.style.pointerEvents = 'none';
+        
+        document.body.appendChild(sparkle);
+        
+        setTimeout(() => {
+            if (sparkle.parentNode) {
+                sparkle.remove();
+            }
+        }, 1000);
+    }
+    
+    // Добавляем анимацию для искр
+    if (!document.querySelector('style[data-sparkle]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-sparkle', 'true');
+        style.textContent = `
+            @keyframes sparkleFly {
+                0% { 
+                    transform: scale(0) rotate(0deg); 
+                    opacity: 0; 
+                }
+                50% { 
+                    transform: scale(1) rotate(180deg); 
+                    opacity: 1; 
+                }
+                100% { 
+                    transform: scale(0) rotate(360deg); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function createClickEffect(e) {
+    const x = e.clientX;
+    const y = e.clientY;
+    
+    const effect = document.createElement('div');
+    effect.innerHTML = '🎄';
+    effect.style.position = 'fixed';
+    effect.style.left = x + 'px';
+    effect.style.top = y + 'px';
+    effect.style.fontSize = '2rem';
+    effect.style.transform = 'translate(-50%, -50%)';
+    effect.style.zIndex = '10000';
+    effect.style.animation = 'clickEffect 0.6s forwards';
+    effect.style.pointerEvents = 'none';
+    
+    document.body.appendChild(effect);
+    
+    setTimeout(() => {
+        if (effect.parentNode) {
+            effect.remove();
+        }
+    }, 600);
+    
+    // Добавляем анимацию для клика
+    if (!document.querySelector('style[data-click-effect]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-click-effect', 'true');
+        style.textContent = `
+            @keyframes clickEffect {
+                0% { 
+                    transform: translate(-50%, -50%) scale(0); 
+                    opacity: 1; 
+                }
+                50% { 
+                    transform: translate(-50%, -50%) scale(1.5); 
+                    opacity: 0.7; 
+                }
+                100% { 
+                    transform: translate(-50%, -50%) scale(2); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function initChristmasSounds() {
+    const form = document.querySelector('.christmas-form');
+    
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            console.log('🔔 Новогодний звонок! Вход выполняется...');
+            
+            // Можно добавить реальный звук:
+            // try {
+            //     const audio = new Audio('bell-sound.mp3');
+            //     audio.volume = 0.1;
+            //     audio.play().catch(() => {});
+            // } catch (err) {
+            //     console.log('Не удалось воспроизвести звук');
+            // }
+        });
+    }
+    
+    // Звуки при взаимодействии с кнопками
+    document.querySelectorAll('button, a').forEach(element => {
+        element.addEventListener('click', function() {
+            console.log('✨ Новогоднее нажатие!');
+        });
+    });
+}
+
+function showChristmasMessage() {
+    // Показываем приветственное сообщение
+    setTimeout(() => {
+        const messages = [
+            "🎄 Добро пожаловать в новогоднюю библиотеку!",
+            "📚 Здесь вас ждут волшебные книги!",
+            "🎅 Санта рекомендует войти для доступа к эксклюзивным книгам!",
+            "✨ Новый год - время для новых книг!"
+        ];
+        
+        const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+        console.log('%c' + randomMessage, 'font-size: 14px; color: #ffd700; font-weight: bold;');
+    }, 1000);
+}
+
+// Проверка заполнения формы
+const form = document.querySelector('.christmas-form');
+if (form) {
+    form.addEventListener('submit', function(e) {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        
+        if (!email || !password) {
+            e.preventDefault();
+            showError('🎅 Пожалуйста, заполните все поля!');
+            return;
+        }
+        
+        // Показываем новогоднюю анимацию отправки
+        showSendingAnimation();
+    });
+}
+
+function showError(message) {
+    // Создаем сообщение об ошибке
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'christmas-error';
+    errorDiv.innerHTML = `
+        <div class="error-icon">❌</div>
+        <div class="error-message">${message}</div>
+    `;
+    
+    errorDiv.style.position = 'fixed';
+    errorDiv.style.top = '20px';
+    errorDiv.style.right = '20px';
+    errorDiv.style.background = 'linear-gradient(135deg, #c62828, #d32f2f)';
+    errorDiv.style.color = 'white';
+    errorDiv.style.padding = '1rem 1.5rem';
+    errorDiv.style.borderRadius = '10px';
+    errorDiv.style.border = '2px solid var(--christmas-gold)';
+    errorDiv.style.boxShadow = '0 5px 20px rgba(0,0,0,0.3)';
+    errorDiv.style.zIndex = '10000';
+    errorDiv.style.display = 'flex';
+    errorDiv.style.alignItems = 'center';
+    errorDiv.style.gap = '0.5rem';
+    errorDiv.style.animation = 'errorAppear 0.5s ease-out';
+    
+    document.body.appendChild(errorDiv);
+    
+    // Автоматическое скрытие через 3 секунды
+    setTimeout(() => {
+        errorDiv.style.animation = 'errorDisappear 0.5s ease-out forwards';
+        setTimeout(() => {
+            if (errorDiv.parentNode) {
+                errorDiv.remove();
+            }
+        }, 500);
+    }, 3000);
+    
+    // Добавляем анимации для ошибки
+    if (!document.querySelector('style[data-error]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-error', 'true');
+        style.textContent = `
+            @keyframes errorAppear {
+                from { 
+                    transform: translateX(100%) rotate(10deg); 
+                    opacity: 0; 
+                }
+                to { 
+                    transform: translateX(0) rotate(0deg); 
+                    opacity: 1; 
+                }
+            }
+            
+            @keyframes errorDisappear {
+                from { 
+                    transform: translateX(0) rotate(0deg); 
+                    opacity: 1; 
+                }
+                to { 
+                    transform: translateX(100%) rotate(10deg); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function showSendingAnimation() {
+    // Показываем анимацию отправки
+    const sendingDiv = document.createElement('div');
+    sendingDiv.className = 'christmas-sending';
+    sendingDiv.innerHTML = `
+        <div class="sending-icon">⏳</div>
+        <div class="sending-message">🎄 Отправляем запрос Санте...</div>
+    `;
+    
+    sendingDiv.style.position = 'fixed';
+    sendingDiv.style.top = '50%';
+    sendingDiv.style.left = '50%';
+    sendingDiv.style.transform = 'translate(-50%, -50%)';
+    sendingDiv.style.background = 'linear-gradient(135deg, rgba(46, 125, 50, 0.9), rgba(46, 125, 50, 0.95))';
+    sendingDiv.style.color = 'white';
+    sendingDiv.style.padding = '2rem 3rem';
+    sendingDiv.style.borderRadius = '20px';
+    sendingDiv.style.border = '3px solid var(--christmas-gold)';
+    sendingDiv.style.boxShadow = '0 10px 40px rgba(0,0,0,0.4)';
+    sendingDiv.style.zIndex = '10000';
+    sendingDiv.style.display = 'flex';
+    sendingDiv.style.alignItems = 'center';
+    sendingDiv.style.gap = '1rem';
+    sendingDiv.style.animation = 'sendingAppear 0.5s ease-out';
+    sendingDiv.style.flexDirection = 'column';
+    sendingDiv.style.textAlign = 'center';
+    
+    document.body.appendChild(sendingDiv);
+    
+    // Анимация иконки
+    const icon = sendingDiv.querySelector('.sending-icon');
+    icon.style.fontSize = '3rem';
+    icon.style.animation = 'sendingRotate 2s infinite linear';
+    
+    // Добавляем анимации
+    if (!document.querySelector('style[data-sending]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-sending', 'true');
+        style.textContent = `
+            @keyframes sendingAppear {
+                from { 
+                    transform: translate(-50%, -50%) scale(0.5); 
+                    opacity: 0; 
+                }
+                to { 
+                    transform: translate(-50%, -50%) scale(1); 
+                    opacity: 1; 
+                }
+            }
+            
+            @keyframes sendingRotate {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+    
+    // Автоматическое скрытие через 2 секунды (в реальном приложении удалять после успешного входа)
+    setTimeout(() => {
+        if (sendingDiv.parentNode) {
+            sendingDiv.remove();
+        }
+    }, 2000);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,1137 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить книгу | Новогоднее пополнение{% endblock %}
+
+{% block content %}
+<div class="form-container holiday-form-container">
+    <!-- Новогодний баннер -->
+    <div class="holiday-banner-form">
+        <div class="snowflakes-mini">❄️ ❄️ ❄️ ❄️ ❄️</div>
+        <div class="holiday-message-form">
+            <i class="fas fa-gift"></i> Добавьте новогоднюю книгу в библиотеку! <i class="fas fa-tree"></i>
+        </div>
+        <div class="snowflakes-mini">❄️ ❄️ ❄️ ❄️ ❄️</div>
+    </div>
+    
+    <h1 class="holiday-form-title">
+        <i class="fas fa-book-medical"></i> Добавить новую книгу
+        <span class="title-decoration">🎄</span>
+    </h1>
+    
+    <p class="holiday-subtitle">
+        <i class="fas fa-snowflake"></i> Сделайте подарок библиотеке - добавьте новую книгу!
+        <i class="fas fa-snowflake"></i>
+    </p>
+    
+    <form method="post" action="/add-book" enctype="multipart/form-data" id="addBookForm" class="holiday-form">
+        <!-- Обложка с новогодним оформлением -->
+        <div class="holiday-form-section">
+            <div class="section-header">
+                <i class="fas fa-image holiday-icon"></i>
+                <h3><i class="fas fa-gift"></i> Обложка книги</h3>
+                <span class="header-decoration">🎁</span>
+            </div>
+            
+            <div class="form-group holiday-form-group">
+                <label for="image" class="holiday-label">
+                    <i class="fas fa-image"></i> Загрузите обложку
+                    <span class="label-decoration">📸</span>
+                </label>
+                
+                <div class="holiday-file-upload">
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <p class="upload-text">Перетащите файл сюда или кликните для выбора</p>
+                        <p class="upload-subtext">
+                            <i class="fas fa-snowflake"></i> 
+                            Идеально для новогодних обложек!
+                            <i class="fas fa-snowflake"></i>
+                        </p>
+                        <input type="file" id="image" name="image" accept="image/*" 
+                               onchange="previewImage(event)">
+                    </div>
+                    
+                    <div id="imagePreview" class="holiday-preview" style="display: none;">
+                        <div class="preview-frame">
+                            <img id="preview" src="#" alt="Предпросмотр обложки" class="preview-image">
+                            <div class="preview-overlay">
+                                <span class="preview-text">Новогодняя обложка</span>
+                                <span class="preview-emoji">🎄</span>
+                            </div>
+                        </div>
+                        <div id="imageInfo" class="holiday-file-info"></div>
+                    </div>
+                    
+                    <div class="holiday-tips">
+                        <h4><i class="fas fa-lightbulb"></i> Рекомендации для новогодних обложек:</h4>
+                        <div class="tips-grid">
+                            <div class="tip-card">
+                                <div class="tip-icon">📐</div>
+                                <div class="tip-content">
+                                    <strong>Размер:</strong> 600×900px
+                                    <div class="tip-note">Идеальное соотношение 2:3</div>
+                                </div>
+                            </div>
+                            <div class="tip-card">
+                                <div class="tip-icon">🎨</div>
+                                <div class="tip-content">
+                                    <strong>Форматы:</strong> JPG, PNG
+                                    <div class="tip-note">С новогодним оформлением!</div>
+                                </div>
+                            </div>
+                            <div class="tip-card">
+                                <div class="tip-icon">⚖️</div>
+                                <div class="tip-content">
+                                    <strong>Вес:</strong> до 5 MB
+                                    <div class="tip-note">Как легкая снежинка</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Основная информация о книге -->
+        <div class="holiday-form-section">
+            <div class="section-header">
+                <i class="fas fa-info-circle holiday-icon"></i>
+                <h3><i class="fas fa-book-open"></i> Основная информация</h3>
+                <span class="header-decoration">📚</span>
+            </div>
+            
+            <div class="form-group holiday-form-group">
+                <label for="title" class="holiday-label">
+                    <i class="fas fa-heading"></i> Название книги *
+                    <span class="label-decoration">✨</span>
+                </label>
+                <input type="text" id="title" name="title" required 
+                       placeholder="Введите название книги (например: 'Новогодние истории')"
+                       class="holiday-input">
+                <div class="input-hint">
+                    <i class="fas fa-snowman"></i> Можно добавить "Новогодние" в начало названия для праздничного настроения!
+                </div>
+            </div>
+            
+            <div class="form-group holiday-form-group">
+                <label for="author" class="holiday-label">
+                    <i class="fas fa-user-pen"></i> Автор *
+                    <span class="label-decoration">✍️</span>
+                </label>
+                <input type="text" id="author" name="author" required 
+                       placeholder="Введите имя автора"
+                       class="holiday-input">
+            </div>
+            
+            <div class="form-row holiday-form-row">
+                <div class="form-group holiday-form-group">
+                    <label for="genre" class="holiday-label">
+                        <i class="fas fa-tag"></i> Жанр
+                        <span class="label-decoration">🏷️</span>
+                    </label>
+                    <input type="text" id="genre" name="genre" 
+                           placeholder="Например: Рождественская сказка, Зимняя фантастика"
+                           class="holiday-input">
+                    <div class="input-hint">
+                        <i class="fas fa-mitten"></i> Новогодние жанры создают особое настроение!
+                    </div>
+                </div>
+                
+                <div class="form-group holiday-form-group">
+                    <label for="year" class="holiday-label">
+                        <i class="fas fa-calendar"></i> Год издания
+                        <span class="label-decoration">📅</span>
+                    </label>
+                    <input type="number" id="year" name="year" min="1000" max="2024"
+                           placeholder="2024"
+                           class="holiday-input">
+                    <div class="input-hint">
+                        <i class="fas fa-clock"></i> Отличный год для новогоднего чтения!
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Описание и заметки -->
+        <div class="holiday-form-section">
+            <div class="section-header">
+                <i class="fas fa-file-alt holiday-icon"></i>
+                <h3><i class="fas fa-feather-alt"></i> Описание и заметки</h3>
+                <span class="header-decoration">📝</span>
+            </div>
+            
+            <div class="form-group holiday-form-group">
+                <label for="description" class="holiday-label">
+                    <i class="fas fa-file-alt"></i> Описание книги
+                    <span class="label-decoration">📖</span>
+                </label>
+                <textarea id="description" name="description" rows="4"
+                          placeholder="Опишите сюжет или содержание книги..."
+                          class="holiday-textarea"></textarea>
+                <div class="input-hint">
+                    <i class="fas fa-star"></i> Расскажите, почему эта книга идеально подходит для новогодних праздников!
+                </div>
+            </div>
+            
+            <div class="form-group holiday-form-group">
+                <label for="notes" class="holiday-label">
+                    <i class="fas fa-sticky-note"></i> Личные заметки
+                    <span class="label-decoration">💭</span>
+                </label>
+                <textarea id="notes" name="notes" rows="3"
+                          placeholder="Ваши мысли, впечатления или почему выбрали именно эту книгу..."
+                          class="holiday-textarea"></textarea>
+            </div>
+        </div>
+        
+        <!-- Содержание книги -->
+        <div class="holiday-form-section">
+            <div class="section-header">
+                <i class="fas fa-book-open holiday-icon"></i>
+                <h3><i class="fas fa-scroll"></i> Содержание книги</h3>
+                <span class="header-decoration">📜</span>
+            </div>
+            
+            <div class="form-group holiday-form-group">
+                <label for="content" class="holiday-label">
+                    <i class="fas fa-book-open"></i> Текст книги (HTML)
+                    <span class="label-decoration">🎁</span>
+                </label>
+                <textarea id="content" name="content" rows="10" 
+                        placeholder="Введите полный текст книги в формате HTML. Можно добавить новогодние украшения: 🎄 ❄️ 🎁 ✨"
+                        class="holiday-textarea-large"></textarea>
+                <div class="input-hint holiday-hint">
+                    <i class="fas fa-tree"></i> <strong>Новогодние советы:</strong>
+                    <ul>
+                        <li><i class="fas fa-snowflake"></i> Используйте HTML-теги для форматирования</li>
+                        <li><i class="fas fa-gift"></i> Добавьте новогодние эмодзи для настроения</li>
+                        <li><i class="fas fa-fire"></i> Можно разделить на главы с тегами &lt;h2&gt;, &lt;h3&gt;</li>
+                        <li><i class="fas fa-star"></i> Используйте &lt;p&gt; для абзацев</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Кнопки отправки -->
+        <div class="form-actions holiday-actions">
+            <button type="submit" class="btn btn-holiday-submit">
+                <i class="fas fa-save"></i> 
+                <span class="btn-text">Добавить новогоднюю книгу</span>
+                <span class="btn-sparkle">✨</span>
+                <div class="button-snow">❄️</div>
+            </button>
+            
+            <a href="/books" class="btn btn-holiday-cancel">
+                <i class="fas fa-times"></i> 
+                <span class="btn-text">Отмена</span>
+                <span class="btn-emoji">🎅</span>
+            </a>
+        </div>
+    </form>
+    
+    <!-- Новогодний блок с советами -->
+    <div class="holiday-tips-container">
+        <div class="tips-header">
+            <i class="fas fa-snowflake"></i>
+            <h3><i class="fas fa-lightbulb"></i> Новогодние советы по добавлению книг</h3>
+            <i class="fas fa-snowflake"></i>
+        </div>
+        
+        <div class="tips-content">
+            <div class="tip-item">
+                <div class="tip-number">🎄</div>
+                <div class="tip-text">
+                    <strong>Новогодняя тематика:</strong> Добавляйте книги с зимними и праздничными сюжетами для создания особой атмосферы.
+                </div>
+            </div>
+            
+            <div class="tip-item">
+                <div class="tip-number">📚</div>
+                <div class="tip-text">
+                    <strong>Обязательные поля:</strong> Только название и автор являются обязательными. Все остальные поля можно заполнить позже.
+                </div>
+            </div>
+            
+            <div class="tip-item">
+                <div class="tip-number">🎁</div>
+                <div class="tip-text">
+                    <strong>Содержание книги:</strong> Если добавляете текст, используйте HTML-разметку для красивого форматирования.
+                </div>
+            </div>
+            
+            <div class="tip-item">
+                <div class="tip-number">⛄</div>
+                <div class="tip-text">
+                    <strong>После добавления:</strong> Вы сможете изменить статус чтения, добавить отзыв и оценку, поделиться с друзьями.
+                </div>
+            </div>
+        </div>
+        
+        <div class="tips-footer">
+            <p>
+                <i class="fas fa-tree"></i> 
+                <strong>Пусть ваша библиотека пополнится чудесными новогодними книгами!</strong>
+                <i class="fas fa-tree"></i>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Новогодние анимации и функции
+function previewImage(event) {
+    const input = event.target;
+    const preview = document.getElementById('preview');
+    const previewContainer = document.getElementById('imagePreview');
+    const imageInfo = document.getElementById('imageInfo');
+    const uploadArea = document.getElementById('uploadArea');
+    
+    if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            previewContainer.style.display = 'block';
+            uploadArea.classList.add('has-file');
+            
+            // Отображаем информацию о файле с новогодним оформлением
+            const sizeInKB = Math.round(file.size / 1024);
+            imageInfo.innerHTML = `
+                <div class="file-info-card">
+                    <div class="info-icon">📊</div>
+                    <div class="info-content">
+                        <div class="info-row">
+                            <span class="info-label">🎄 Название:</span>
+                            <span class="info-value">${file.name}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">⚖️ Размер:</span>
+                            <span class="info-value">${sizeInKB} KB</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">🎨 Тип:</span>
+                            <span class="info-value">${file.type}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Проверяем размер файла
+            if (file.size > 5 * 1024 * 1024) {
+                showHolidayAlert('⚠️ Файл слишком большой! Максимальный размер - 5 MB (как 5000 снежинок).');
+                input.value = '';
+                previewContainer.style.display = 'none';
+                uploadArea.classList.remove('has-file');
+            } else {
+                showHolidaySuccess('✅ Обложка загружена! Готово к новогоднему оформлению! 🎄');
+            }
+        };
+        
+        reader.readAsDataURL(file);
+    } else {
+        previewContainer.style.display = 'none';
+        uploadArea.classList.remove('has-file');
+    }
+}
+
+// Новогодние алерты
+function showHolidayAlert(message) {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = 'holiday-alert';
+    alertDiv.innerHTML = `
+        <div class="alert-content">
+            <span class="alert-icon">🎅</span>
+            <span class="alert-text">${message}</span>
+            <button class="alert-close" onclick="this.parentElement.parentElement.remove()">×</button>
+        </div>
+    `;
+    document.body.appendChild(alertDiv);
+    
+    // Автоматическое удаление через 5 секунд
+    setTimeout(() => {
+        if (alertDiv.parentElement) {
+            alertDiv.remove();
+        }
+    }, 5000);
+}
+
+function showHolidaySuccess(message) {
+    const successDiv = document.createElement('div');
+    successDiv.className = 'holiday-success';
+    successDiv.innerHTML = `
+        <div class="success-content">
+            <span class="success-icon">✨</span>
+            <span class="success-text">${message}</span>
+            <button class="success-close" onclick="this.parentElement.parentElement.remove()">×</button>
+        </div>
+    `;
+    document.body.appendChild(successDiv);
+    
+    setTimeout(() => {
+        if (successDiv.parentElement) {
+            successDiv.remove();
+        }
+    }, 3000);
+}
+
+// Drag and drop для загрузки файлов
+const uploadArea = document.getElementById('uploadArea');
+const fileInput = document.getElementById('image');
+
+uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.classList.add('dragover');
+    uploadArea.innerHTML = `
+        <i class="fas fa-gift upload-icon"></i>
+        <p class="upload-text">Отпустите файл для загрузки!</p>
+        <p class="upload-subtext">
+            <i class="fas fa-snowflake"></i> 
+            Почти как подарок под ёлкой!
+            <i class="fas fa-snowflake"></i>
+        </p>
+    `;
+});
+
+uploadArea.addEventListener('dragleave', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    updateUploadAreaText();
+});
+
+uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+        fileInput.files = files;
+        const event = new Event('change', { bubbles: true });
+        fileInput.dispatchEvent(event);
+    }
+    
+    updateUploadAreaText();
+});
+
+function updateUploadAreaText() {
+    uploadArea.innerHTML = `
+        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+        <p class="upload-text">Перетащите файл сюда или кликните для выбора</p>
+        <p class="upload-subtext">
+            <i class="fas fa-snowflake"></i> 
+            Идеально для новогодних обложек!
+            <i class="fas fa-snowflake"></i>
+        </p>
+    `;
+}
+
+// Клик по области загрузки
+uploadArea.addEventListener('click', () => {
+    fileInput.click();
+});
+
+// Предотвращаем отправку формы при нажатии Enter в текстовых полях
+document.getElementById('addBookForm').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter' && e.target.type !== 'textarea') {
+        e.preventDefault();
+    }
+});
+
+// Новогодние снежинки на форме
+function createSnowflakes() {
+    const snowflakesContainer = document.createElement('div');
+    snowflakesContainer.className = 'snowflakes-form';
+    snowflakesContainer.id = 'snowflakesForm';
+    
+    for (let i = 0; i < 20; i++) {
+        const snowflake = document.createElement('div');
+        snowflake.className = 'snowflake-form';
+        snowflake.innerHTML = '❄️';
+        
+        const size = Math.random() * 15 + 10;
+        const startX = Math.random() * 100;
+        const duration = Math.random() * 10 + 10;
+        const delay = Math.random() * 10;
+        
+        snowflake.style.left = startX + 'vw';
+        snowflake.style.fontSize = size + 'px';
+        snowflake.style.animationDuration = duration + 's';
+        snowflake.style.animationDelay = delay + 's';
+        snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+        
+        snowflakesContainer.appendChild(snowflake);
+    }
+    
+    document.querySelector('.form-container').appendChild(snowflakesContainer);
+}
+
+// Запуск при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+    createSnowflakes();
+    
+    // Добавляем мерцание к звездам
+    const stars = document.querySelectorAll('.fa-star, .fa-snowflake');
+    stars.forEach(star => {
+        setInterval(() => {
+            star.style.opacity = Math.random() * 0.5 + 0.5;
+        }, Math.random() * 1000 + 500);
+    });
+    
+    // Новогодний звук при отправке формы
+    document.getElementById('addBookForm').addEventListener('submit', function() {
+        console.log('🎄 Книга добавляется... С Новым Годом! 🎁');
+    });
+});
+</script>
+
+<style>
+/* Новогодняя тема для формы */
+:root {
+    --holiday-red: #c62828;
+    --holiday-green: #2e7d32;
+    --holiday-gold: #ffd700;
+    --holiday-blue: #1565c0;
+    --holiday-silver: #f8f9fa;
+    --holiday-light-red: rgba(198, 40, 40, 0.1);
+    --holiday-light-green: rgba(46, 125, 50, 0.1);
+    --holiday-light-gold: rgba(255, 215, 0, 0.1);
+}
+
+.holiday-form-container {
+    background: linear-gradient(to bottom, #fff, #f3e5f5);
+    padding: 30px;
+    border-radius: 20px;
+    border: 3px solid var(--holiday-gold);
+    box-shadow: 0 10px 30px rgba(198, 40, 40, 0.1);
+    position: relative;
+    overflow: hidden;
+    margin: 20px auto;
+    max-width: 900px;
+}
+
+.holiday-form-container::before {
+    content: '📚 🎄 ✨';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    opacity: 0.1;
+    font-size: 1.5rem;
+}
+
+/* Баннер */
+.holiday-banner-form {
+    background: linear-gradient(90deg, var(--holiday-red), var(--holiday-green), var(--holiday-gold));
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+    animation: glow 2s infinite alternate;
+}
+
+.snowflakes-mini {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1rem;
+    animation: float 3s infinite ease-in-out;
+}
+
+.holiday-message-form {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 10px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Заголовки */
+.holiday-form-title {
+    color: var(--holiday-red);
+    text-align: center;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.title-decoration {
+    font-size: 2rem;
+    animation: bounce 1s infinite;
+}
+
+.holiday-subtitle {
+    text-align: center;
+    color: var(--holiday-blue);
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+/* Секции формы */
+.holiday-form-section {
+    background: white;
+    border: 2px solid var(--holiday-green);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.holiday-form-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(46, 125, 50, 0.15);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px dashed var(--holiday-gold);
+}
+
+.section-header h3 {
+    color: var(--holiday-red);
+    margin: 0;
+}
+
+.holiday-icon {
+    color: var(--holiday-gold);
+    font-size: 1.2rem;
+}
+
+.header-decoration {
+    margin-left: auto;
+    font-size: 1.5rem;
+}
+
+/* Поля ввода */
+.holiday-form-group {
+    margin-bottom: 25px;
+}
+
+.holiday-label {
+    color: var(--holiday-blue);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.label-decoration {
+    margin-left: auto;
+}
+
+.holiday-input, .holiday-textarea, .holiday-textarea-large {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--holiday-green);
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: var(--holiday-silver);
+}
+
+.holiday-input:focus, .holiday-textarea:focus, .holiday-textarea-large:focus {
+    outline: none;
+    border-color: var(--holiday-gold);
+    box-shadow: 0 0 0 3px var(--holiday-light-gold);
+    background: white;
+}
+
+.holiday-textarea-large {
+    min-height: 200px;
+    resize: vertical;
+    font-family: 'Courier New', monospace;
+}
+
+.input-hint {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: #666;
+    background: var(--holiday-light-green);
+    padding: 10px;
+    border-radius: 8px;
+    border-left: 3px solid var(--holiday-green);
+}
+
+.holiday-hint ul {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.holiday-hint li {
+    margin: 5px 0;
+    line-height: 1.4;
+}
+
+/* Загрузка файлов */
+.holiday-file-upload {
+    margin-top: 15px;
+}
+
+.upload-area {
+    border: 3px dashed var(--holiday-gold);
+    border-radius: 15px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--holiday-light-gold);
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-area:hover {
+    background: rgba(255, 215, 0, 0.15);
+    border-color: var(--holiday-red);
+    transform: scale(1.02);
+}
+
+.upload-area.dragover {
+    background: rgba(46, 125, 50, 0.2);
+    border-color: var(--holiday-green);
+    animation: pulse 0.5s infinite alternate;
+}
+
+.upload-area.has-file {
+    background: rgba(46, 125, 50, 0.1);
+    border-color: var(--holiday-green);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    color: var(--holiday-red);
+    margin-bottom: 15px;
+}
+
+.upload-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--holiday-blue);
+    margin-bottom: 10px;
+}
+
+.upload-subtext {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Предпросмотр изображения */
+.holiday-preview {
+    margin-top: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.preview-frame {
+    position: relative;
+    display: inline-block;
+    border: 3px solid var(--holiday-gold);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.preview-image {
+    display: block;
+    max-width: 300px;
+    max-height: 450px;
+    transition: transform 0.3s ease;
+}
+
+.preview-image:hover {
+    transform: scale(1.05);
+}
+
+.preview-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(198, 40, 40, 0.8);
+    color: white;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.preview-text {
+    font-weight: bold;
+}
+
+.preview-emoji {
+    font-size: 1.2rem;
+}
+
+.holiday-file-info {
+    margin-top: 15px;
+}
+
+.file-info-card {
+    background: var(--holiday-light-green);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid var(--holiday-green);
+}
+
+.info-icon {
+    font-size: 2rem;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.info-label {
+    font-weight: bold;
+    color: var(--holiday-blue);
+}
+
+.info-value {
+    color: #333;
+}
+
+/* Советы */
+.holiday-tips {
+    margin-top: 20px;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.tip-card {
+    background: white;
+    border: 2px solid var(--holiday-green);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: all 0.3s ease;
+}
+
+.tip-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
+}
+
+.tip-icon {
+    font-size: 2rem;
+    color: var(--holiday-red);
+}
+
+.tip-content {
+    flex: 1;
+}
+
+.tip-note {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Кнопки */
+.holiday-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid var(--holiday-gold);
+}
+
+.btn-holiday-submit {
+    background: linear-gradient(135deg, var(--holiday-green), #4caf50);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.4);
+}
+
+.btn-holiday-submit:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(46, 125, 50, 0.6);
+    background: linear-gradient(135deg, #388e3c, var(--holiday-green));
+}
+
+.btn-text {
+    position: relative;
+    z-index: 1;
+}
+
+.btn-sparkle {
+    animation: glitter 1s infinite;
+}
+
+.button-snow {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    transition: all 0.3s;
+}
+
+.btn-holiday-submit:hover .button-snow {
+    opacity: 1;
+    top: 5px;
+}
+
+.btn-holiday-cancel {
+    background: linear-gradient(135deg, #757575, #9e9e9e);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn-holiday-cancel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #616161, #757575);
+}
+
+.btn-emoji {
+    animation: bounce 1s infinite;
+}
+
+/* Блок с советами */
+.holiday-tips-container {
+    background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 40px;
+    border: 2px solid var(--holiday-gold);
+    position: relative;
+    overflow: hidden;
+}
+
+.tips-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    color: var(--holiday-red);
+}
+
+.tips-header h3 {
+    margin: 0;
+}
+
+.tips-content {
+    margin-bottom: 20px;
+}
+
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+    border-left: 4px solid var(--holiday-green);
+    transition: all 0.3s ease;
+}
+
+.tip-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.tip-number {
+    font-size: 1.5rem;
+    min-width: 40px;
+}
+
+.tip-text {
+    flex: 1;
+    line-height: 1.6;
+}
+
+.tips-footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px dashed var(--holiday-gold);
+    color: var(--holiday-blue);
+    font-weight: bold;
+}
+
+/* Снежинки */
+.snowflakes-form {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake-form {
+    position: absolute;
+    color: white;
+    font-size: 1.2rem;
+    animation: fall linear infinite;
+    opacity: 0.3;
+}
+
+/* Анимации */
+@keyframes glow {
+    0% { box-shadow: 0 0 20px var(--holiday-red); }
+    50% { box-shadow: 0 0 30px var(--holiday-gold); }
+    100% { box-shadow: 0 0 20px var(--holiday-green); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes glitter {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.1); }
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.02); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Аллерты */
+.holiday-alert, .holiday-success {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.holiday-alert .alert-content {
+    background: linear-gradient(135deg, var(--holiday-red), #e53935);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 5px 15px rgba(198, 40, 40, 0.4);
+    border: 2px solid var(--holiday-gold);
+}
+
+.holiday-success .success-content {
+    background: linear-gradient(135deg, var(--holiday-green), #4caf50);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+    border: 2px solid var(--holiday-gold);
+}
+
+.alert-close, .success-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    line-height: 1;
+}
+
+.alert-icon, .success-icon {
+    font-size: 1.5rem;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .holiday-form-container {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .holiday-form-section {
+        padding: 20px;
+    }
+    
+    .holiday-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .preview-image {
+        max-width: 200px;
+        max-height: 300px;
+    }
+}
+</style>
+{% endblock %}

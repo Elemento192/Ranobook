@@ -1,0 +1,770 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} - Библиотека{% endblock %}
+
+{% block content %}
+<div class="book-detail">
+    <!-- Новогодний баннер -->
+    <div class="holiday-banner">
+        <div class="snowflakes">❄️ ❄️ ❄️</div>
+        <div class="holiday-message">🎄 С Новым Годом! Читайте с настроением! 🎁</div>
+        <div class="snowflakes">❄️ ❄️ ❄️</div>
+    </div>
+    
+    <div class="breadcrumb holiday-breadcrumb">
+        <a href="/books"><i class="fas fa-arrow-left"></i> Назад к каталогу</a>
+        <span class="holiday-icon-small">✨</span>
+    </div>
+    
+    <div class="book-detail-content">
+        <div class="book-cover holiday-cover">
+            <div class="holiday-frame">
+                <img src="{{ image_url }}" alt="{{ book.title }}" class="book-image-large"
+                     onerror="this.src='/static/img/default_cover.jpg'">
+                <div class="holiday-decorations">
+                    <span class="decoration-snowflake">❄️</span>
+                    <span class="decoration-star">🌟</span>
+                    <span class="decoration-gift">🎁</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="book-info">
+            <div class="holiday-title">
+                <h1>{{ book.title }}</h1>
+                <span class="christmas-tree">🎄</span>
+            </div>
+            
+            <p class="book-author-large holiday-author">
+                <i class="fas fa-user-pen"></i> {{ book.author }}
+                <span class="santa-hat">🎅</span>
+            </p>
+            
+            <div class="book-meta">
+                {% if book.genre %}
+                <span class="meta-tag holiday-tag">
+                    <i class="fas fa-tag"></i> {{ book.genre }}
+                    <span class="tag-decor">🎀</span>
+                </span>
+                {% endif %}
+                
+                {% if book.year %}
+                <span class="meta-tag holiday-tag">
+                    <i class="fas fa-calendar"></i> {{ book.year }} год
+                    <span class="tag-decor">⛄</span>
+                </span>
+                {% endif %}
+                
+                {% if user_book %}
+                    <span class="meta-tag status-{{ user_book.read_status }} holiday-status">
+                        {% if user_book.read_status == "read" %}
+                            <i class="fas fa-check-circle"></i> Прочитана мной
+                            <span class="status-icon">✅</span>
+                        {% elif user_book.read_status == "reading" %}
+                            <i class="fas fa-book-open"></i> Читаю сейчас
+                            <span class="status-icon">📖</span>
+                        {% else %}
+                            <i class="fas fa-clock"></i> В моих планах
+                            <span class="status-icon">🎯</span>
+                        {% endif %}
+                    </span>
+                    
+                    {% if user_book.user_rating > 0 %}
+                    <span class="meta-tag rating holiday-rating">
+                        <span class="stars">
+                            {% for i in range(5) %}
+                                {% if i < user_book.user_rating %}
+                                    <span class="star-glitter">★</span>
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            {% endfor %}
+                        </span>
+                        Моя оценка
+                        <span class="rating-icon">✨</span>
+                    </span>
+                    {% endif %}
+                {% endif %}
+            </div>
+            
+            <!-- КНОПКА ЧИТАТЬ С НОВОГОДНИМ ДИЗАЙНОМ -->
+            {% if book.content %}
+            <div class="book-actions holiday-actions">
+                <a href="/book/{{ book.id }}/read" class="btn btn-holiday">
+                    <i class="fas fa-book-reader"></i> 
+                    <span class="btn-text">Читать книгу</span>
+                    <span class="holiday-glow">🎁</span>
+                    <div class="snow-effect">❄️</div>
+                </a>
+            </div>
+            {% endif %}
+            
+            {% if book.description %}
+            <div class="book-description holiday-card">
+                <div class="card-header-holiday">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Описание</h3>
+                    <div class="header-decorations">
+                        <span>🌟</span>
+                        <span>🎄</span>
+                        <span>🌟</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>{{ book.description }}</p>
+                </div>
+                <div class="card-footer-holiday">
+                    <span class="footer-icon">📚</span>
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if book.notes %}
+            <div class="book-notes holiday-card">
+                <div class="card-header-holiday">
+                    <i class="fas fa-sticky-note"></i>
+                    <h3>Общие заметки о книге</h3>
+                    <span class="note-icon">📝</span>
+                </div>
+                <p>{{ book.notes }}</p>
+            </div>
+            {% endif %}
+            
+            <div class="book-dates holiday-dates">
+                <p class="holiday-date">
+                    <i class="fas fa-calendar-plus"></i> 
+                    Добавлена в библиотеку: {{ book.date_added.strftime('%d.%m.%Y') }}
+                    <span class="date-icon">📅</span>
+                </p>
+                {% if user_book and user_book.date_started %}
+                <p class="holiday-date">
+                    <i class="fas fa-play-circle"></i> 
+                    Начал читать: {{ user_book.date_started.strftime('%d.%m.%Y') }}
+                    <span class="date-icon">🎬</span>
+                </p>
+                {% endif %}
+                {% if user_book and user_book.date_finished %}
+                <p class="holiday-date">
+                    <i class="fas fa-flag-checkered"></i> 
+                    Завершил чтение: {{ user_book.date_finished.strftime('%d.%m.%Y') }}
+                    <span class="date-icon">🏁</span>
+                </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    {% if user %}
+    <div class="user-actions holiday-section">
+        <div class="section-header-holiday">
+            <h3><i class="fas fa-user-edit"></i> Мои действия с книгой</h3>
+            <div class="header-snowflakes">❄️ ❄️ ❄️</div>
+        </div>
+        
+        {% if book.content %}
+        <div class="book-actions holiday-actions" style="margin-bottom: 1.5rem;">
+            <a href="/book/{{ book.id }}/read" class="btn btn-holiday-secondary">
+                <i class="fas fa-book-reader"></i> Читать книгу
+                <span class="btn-sparkle">✨</span>
+            </a>
+        </div>
+        {% endif %}
+        
+        <form method="post" action="/book/{{ book.id }}/update-status" class="status-form holiday-form">
+            <div class="form-row">
+                <div class="form-group holiday-form-group">
+                    <label for="read_status" class="holiday-label">
+                        <i class="fas fa-bookmark"></i> Статус чтения
+                        <span class="label-icon">🎄</span>
+                    </label>
+                    <select id="read_status" name="read_status" class="holiday-select">
+                        {% if user_book %}
+                            <option value="plan_to_read" {% if user_book.read_status == "plan_to_read" %}selected{% endif %}>
+                                📚 Запланировать (на Новый Год!)
+                            </option>
+                            <option value="reading" {% if user_book.read_status == "reading" %}selected{% endif %}>
+                                📖 Читаю сейчас (у камина)
+                            </option>
+                            <option value="read" {% if user_book.read_status == "read" %}selected{% endif %}>
+                                ✅ Прочитано (отличный подарок!)
+                            </option>
+                        {% else %}
+                            <option value="plan_to_read">📚 Запланировать (на Новый Год!)</option>
+                            <option value="reading">📖 Читаю сейчас (у камина)</option>
+                            <option value="read">✅ Прочитано (отличный подарок!)</option>
+                        {% endif %}
+                    </select>
+                </div>
+                
+                <div class="form-group holiday-form-group">
+                    <label for="user_rating" class="holiday-label">
+                        <i class="fas fa-star"></i> Моя личная оценка
+                        <span class="label-icon">⭐</span>
+                    </label>
+                    <select id="user_rating" name="user_rating" class="holiday-select">
+                        <option value="0">🎄 Не оценено</option>
+                        {% for i in range(1, 6) %}
+                            <option value="{{ i }}" {% if user_book and user_book.user_rating == i %}selected{% endif %}>
+                                {% for star in range(i) %}★{% endfor %}{% for star in range(5-i) %}☆{% endfor %} {{ i }} звезд
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group holiday-form-group">
+                <label for="user_notes" class="holiday-label">
+                    <i class="fas fa-sticky-note"></i> Мои личные заметки
+                    <span class="label-icon">📝</span>
+                </label>
+                <textarea id="user_notes" name="user_notes" rows="3" class="holiday-textarea"
+                          placeholder="Ваши мысли и впечатления о книге... Может, это будет ваша новогодняя книга?">{% if user_book %}{{ user_book.user_notes or '' }}{% endif %}</textarea>
+            </div>
+            
+            {% if user_book %}
+                {% if user_book.date_started %}
+                <div class="user-book-dates holiday-dates">
+                    <small><i class="fas fa-play-circle"></i> Начал читать: {{ user_book.date_started.strftime('%d.%m.%Y') }}</small>
+                    {% if user_book.date_finished %}
+                    <small><i class="fas fa-flag-checkered"></i> Завершил: {{ user_book.date_finished.strftime('%d.%m.%Y') }}</small>
+                    {% endif %}
+                </div>
+                {% endif %}
+            {% endif %}
+            
+            <button type="submit" class="btn btn-holiday-submit">
+                {% if user_book %}
+                    <i class="fas fa-save"></i> Обновить статус
+                {% else %}
+                    <i class="fas fa-plus"></i> Добавить в мою новогоднюю коллекцию
+                {% endif %}
+                <span class="button-sparkle">🎄</span>
+            </button>
+        </form>
+        
+        <div class="add-comment holiday-comment">
+            <div class="section-header-holiday">
+                <h3><i class="fas fa-comment"></i> Добавить отзыв (видят все пользователи)</h3>
+                <span class="comment-icon">💬</span>
+            </div>
+            <form method="post" action="/book/{{ book.id }}/add-comment" class="holiday-form">
+                <div class="form-group holiday-form-group">
+                    <label for="rating_comment" class="holiday-label">
+                        <i class="fas fa-star"></i> Оценка для отзыва
+                        <span class="label-icon">🎁</span>
+                    </label>
+                    <select id="rating_comment" name="rating" required class="holiday-select">
+                        <option value="5">5 ★★★★★ Отлично (Новогоднее чудо!)</option>
+                        <option value="4">4 ★★★★ Хорошо (Как мандарины!)</option>
+                        <option value="3">3 ★★★ Нормально (Как снежинка)</option>
+                        <option value="2">2 ★★ Плохо (Как сосулька)</option>
+                        <option value="1">1 ★ Ужасно (Как неработающие гирлянды)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group holiday-form-group">
+                    <label for="text" class="holiday-label">
+                        <i class="fas fa-pen"></i> Текст отзыва
+                        <span class="label-icon">✍️</span>
+                    </label>
+                    <textarea id="text" name="text" rows="4" class="holiday-textarea"
+                              placeholder="Поделитесь вашим мнением о книге... Может, она станет отличным новогодним подарком?" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-holiday-submit">
+                    <i class="fas fa-paper-plane"></i> Отправить новогодний отзыв
+                    <span class="button-sparkle">✨</span>
+                </button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <div class="login-prompt holiday-prompt">
+        <div class="prompt-header">
+            <i class="fas fa-lock"></i>
+            <h4>Новогодние привилегии</h4>
+            <span class="prompt-icon">🎅</span>
+        </div>
+        <p>Для добавления книги в свою коллекцию и изменения статуса необходимо <a href="/login" class="holiday-link">войти в систему</a></p>
+        <p><small>После входа вы сможете отслеживать свой прогресс чтения, ставить оценки и добавлять заметки. Отличный новогодний план!</small></p>
+        <div class="prompt-footer">
+            <span>📚 + 🎄 = 😊</span>
+        </div>
+    </div>
+    {% endif %}
+    
+    <div class="comments-section holiday-comments">
+        <div class="section-header-holiday">
+            <h3><i class="fas fa-comments"></i> Отзывы читателей ({{ comments|length }})</h3>
+            <div class="comment-count-decor">🎁 {{ comments|length }}</div>
+        </div>
+        
+        {% if comments %}
+            {% for comment_item in comments %}
+            <div class="comment holiday-comment-card">
+                <div class="comment-header holiday-comment-header">
+                    <span class="comment-user holiday-user">
+                        <i class="fas fa-user"></i> 
+                        <!-- ИСПРАВЛЕННАЯ СТРОКА: убрана db.query() -->
+                        {% if comment_item.user %}
+                            {{ comment_item.user.username }}
+                        {% elif comment_item.comment and comment_item.comment.user_id %}
+                            Пользователь #{{ comment_item.comment.user_id }}
+                        {% elif comment_item.user_id %}
+                            Пользователь #{{ comment_item.user_id }}
+                        {% else %}
+                            Анонимный пользователь
+                        {% endif %}
+                        <span class="user-icon">⛄</span>
+                    </span>
+                    <span class="comment-rating holiday-rating">
+                        <span class="rating-stars">
+                            {% set comment_rating = comment_item.rating if comment_item.rating else (comment_item.comment.rating if comment_item.comment and comment_item.comment.rating else 0) %}
+                            {% for i in range(5) %}
+                                {% if i < comment_rating %}
+                                    <span class="star-active">★</span>
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            {% endfor %}
+                        </span>
+                        <span class="rating-value">({{ comment_rating }}/5)</span>
+                    </span>
+                </div>
+                <div class="comment-text holiday-comment-text">
+                    {% if comment_item.text %}
+                        {{ comment_item.text }}
+                    {% elif comment_item.comment and comment_item.comment.text %}
+                        {{ comment_item.comment.text }}
+                    {% endif %}
+                </div>
+                <div class="comment-date holiday-date">
+                    <small><i class="fas fa-clock"></i> 
+                        {% if comment_item.created_at %}
+                            {{ comment_item.created_at.strftime('%d.%m.%Y %H:%M') }}
+                        {% elif comment_item.comment and comment_item.comment.created_at %}
+                            {{ comment_item.comment.created_at.strftime('%d.%m.%Y %H:%M') }}
+                        {% else %}
+                            Дата не указана
+                        {% endif %}
+                    </small>
+                    <span class="date-decor">🕰️</span>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-comments holiday-empty">
+                <i class="fas fa-comment-slash fa-2x holiday-empty-icon"></i>
+                <p>Пока нет отзывов. Будьте первым в этом году!</p>
+                <div class="empty-decorations">
+                    <span>🎄</span>
+                    <span>📚</span>
+                    <span>🎄</span>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    
+    {% if user and user.is_admin %}
+    <div class="admin-actions holiday-admin">
+        <div class="admin-header">
+            <h4><i class="fas fa-tools"></i> Действия администратора</h4>
+            <span class="admin-icon">👑</span>
+        </div>
+        <div class="admin-buttons">
+            <a href="/book/{{ book.id }}/edit" class="btn btn-holiday-admin">
+                <i class="fas fa-edit"></i> Редактировать книгу
+                <span class="admin-sparkle">✨</span>
+            </a>
+            <a href="/book/{{ book.id }}/delete" class="btn btn-holiday-danger" 
+               onclick="return confirm('Вы уверены, что хотите удалить книгу «{{ book.title }}»? Все связанные отзывы и пользовательские данные также будут удалены.')">
+                <i class="fas fa-trash"></i> Удалить книгу
+                <span class="admin-sparkle">❄️</span>
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+/* Новогодняя тема */
+:root {
+    --holiday-red: #c62828;
+    --holiday-green: #2e7d32;
+    --holiday-gold: #ffd700;
+    --holiday-silver: #e0e0e0;
+    --holiday-blue: #1565c0;
+}
+
+.holiday-banner {
+    background: linear-gradient(90deg, var(--holiday-red), var(--holiday-green), var(--holiday-gold));
+    color: white;
+    padding: 10px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.snowflakes {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1.2rem;
+    animation: float 3s infinite ease-in-out;
+}
+
+.holiday-message {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 5px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.holiday-breadcrumb {
+    background: rgba(46, 125, 50, 0.1);
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--holiday-green);
+}
+
+.holiday-cover {
+    position: relative;
+}
+
+.holiday-frame {
+    position: relative;
+    border: 4px solid var(--holiday-gold);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.holiday-decorations {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 1.2rem;
+}
+
+.holiday-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.holiday-title h1 {
+    color: var(--holiday-red);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.christmas-tree {
+    font-size: 2rem;
+    animation: shake 2s infinite;
+}
+
+.holiday-author {
+    color: var(--holiday-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.santa-hat {
+    font-size: 1.5rem;
+}
+
+.holiday-tag {
+    background: linear-gradient(135deg, var(--holiday-green), #4caf50) !important;
+    color: white !important;
+    border: none !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.tag-decor {
+    margin-left: 5px;
+    opacity: 0.8;
+}
+
+.holiday-status {
+    position: relative;
+    padding-right: 30px !important;
+}
+
+.status-icon {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.holiday-rating .star-glitter {
+    color: var(--holiday-gold);
+    animation: glitter 1s infinite;
+}
+
+/* Кнопки с новогодним дизайном */
+.btn-holiday {
+    background: linear-gradient(135deg, var(--holiday-red), #e53935) !important;
+    color: white !important;
+    border: 2px solid var(--holiday-gold) !important;
+    padding: 12px 30px !important;
+    font-size: 1.1rem !important;
+    font-weight: bold;
+    border-radius: 25px !important;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(198, 40, 40, 0.4) !important;
+}
+
+.btn-holiday:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(198, 40, 40, 0.6) !important;
+    background: linear-gradient(135deg, #d32f2f, var(--holiday-red)) !important;
+}
+
+.btn-holiday .holiday-glow {
+    margin-left: 10px;
+    animation: bounce 1s infinite;
+}
+
+.snow-effect {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    transition: all 0.3s;
+}
+
+.btn-holiday:hover .snow-effect {
+    opacity: 1;
+    top: 5px;
+}
+
+/* Карточки с новогодним оформлением */
+.holiday-card {
+    background: linear-gradient(to bottom right, #fff9e6, #e8f5e9) !important;
+    border: 2px solid var(--holiday-gold) !important;
+    border-radius: 15px !important;
+    padding: 20px !important;
+    margin: 15px 0 !important;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+}
+
+.card-header-holiday {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: var(--holiday-red);
+    border-bottom: 2px dashed var(--holiday-green);
+    padding-bottom: 10px;
+}
+
+.header-decorations {
+    margin-left: auto;
+    display: flex;
+    gap: 5px;
+}
+
+/* Формы с праздничным дизайном */
+.holiday-form-group {
+    margin-bottom: 20px;
+}
+
+.holiday-label {
+    color: var(--holiday-blue) !important;
+    font-weight: bold;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.holiday-select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--holiday-green) !important;
+    border-radius: 8px !important;
+    background: white;
+    color: #333;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.holiday-select:focus {
+    outline: none;
+    border-color: var(--holiday-gold) !important;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2) !important;
+}
+
+.holiday-textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--holiday-green) !important;
+    border-radius: 8px !important;
+    background: #fff9e6;
+    color: #333;
+    font-size: 1rem;
+    resize: vertical;
+    transition: all 0.3s;
+}
+
+.holiday-textarea:focus {
+    outline: none;
+    border-color: var(--holiday-gold) !important;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2) !important;
+}
+
+.btn-holiday-submit {
+    background: linear-gradient(135deg, var(--holiday-green), #4caf50) !important;
+    color: white !important;
+    border: none !important;
+    padding: 12px 25px !important;
+    border-radius: 25px !important;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.4) !important;
+}
+
+.btn-holiday-submit:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.6) !important;
+    background: linear-gradient(135deg, #388e3c, var(--holiday-green)) !important;
+}
+
+/* Секция комментариев */
+.holiday-comments {
+    background: linear-gradient(to bottom, #f3e5f5, #e8f5e9);
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 30px;
+    border: 2px solid var(--holiday-gold);
+}
+
+.holiday-comment-card {
+    background: white;
+    border: 1px solid var(--holiday-silver);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    position: relative;
+    transition: all 0.3s;
+}
+
+.holiday-comment-card:hover {
+    transform: translateX(5px);
+    border-color: var(--holiday-green);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.holiday-comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.holiday-user {
+    color: var(--holiday-blue);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.holiday-empty {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+    border-radius: 10px;
+    border: 2px dashed var(--holiday-green);
+}
+
+.holiday-empty-icon {
+    color: var(--holiday-green);
+    margin-bottom: 15px;
+}
+
+.empty-decorations {
+    margin-top: 15px;
+    font-size: 1.5rem;
+}
+
+/* Анимации */
+@keyframes glitter {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(5deg); }
+    75% { transform: rotate(-5deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .holiday-title {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .btn-holiday {
+        padding: 10px 20px !important;
+        font-size: 1rem !important;
+    }
+    
+    .holiday-card {
+        padding: 15px !important;
+    }
+}
+
+/* Дополнительные праздничные элементы */
+.book-detail::before {
+    content: "❄️";
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    font-size: 2rem;
+    opacity: 0.3;
+    z-index: -1;
+    animation: float 4s infinite ease-in-out;
+}
+
+.book-detail::after {
+    content: "🎄";
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    font-size: 2rem;
+    opacity: 0.3;
+    z-index: -1;
+    animation: shake 5s infinite;
+}
+</style>
+{% endblock %}

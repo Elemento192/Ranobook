@@ -1,0 +1,1859 @@
+{% extends "base.html" %}
+
+{% block title %}🎄 Редактировать новогоднюю книгу ✨{% endblock %}
+
+{% block content %}
+<div class="christmas-edit-container">
+    <!-- Новогодний фон -->
+    <div class="christmas-background">
+        <div class="edit-snowflakes">
+            {% for i in range(30) %}
+            <div class="snowflake">❄</div>
+            {% endfor %}
+        </div>
+        <div class="edit-lights">
+            {% for i in range(15) %}
+            <div class="light"></div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Основной контейнер -->
+    <div class="christmas-edit-form">
+        <!-- Новогодний баннер -->
+        <div class="edit-banner">
+            <div class="banner-icon-left">📚</div>
+            <div class="banner-content">
+                <h1><i class="fas fa-edit"></i> ✨ Редактировать книгу</h1>
+                <p class="banner-subtitle">Сделайте вашу книгу по-новогоднему привлекательной!</p>
+            </div>
+            <div class="banner-icon-right">🎄</div>
+            <div class="banner-decoration">
+                <span>✨</span>
+                <span>🎁</span>
+                <span>⭐</span>
+            </div>
+        </div>
+        
+        <!-- Информация о книге -->
+        <div class="book-info-christmas">
+            <div class="info-card">
+                <div class="info-icon">📖</div>
+                <div class="info-content">
+                    <h3>Редактируемая книга:</h3>
+                    <p><strong>{{ book.title }}</strong>{% if book.author %} — {{ book.author }}{% endif %}</p>
+                    {% if book.genre %}
+                    <p class="book-genre">🎭 Жанр: {{ book.genre }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Форма редактирования -->
+        <div class="form-christmas-card">
+            <form method="post" action="/book/{{ book.id }}/edit" enctype="multipart/form-data" id="editBookForm" class="christmas-form">
+                <!-- Основные поля -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">📝</div>
+                        <h3>Основная информация о книге</h3>
+                        <div class="section-ornament">✨</div>
+                    </div>
+                    
+                    <div class="form-group-christmas">
+                        <div class="input-label-christmas">
+                            <i class="fas fa-heading"></i> 📖 Название книги <span class="required">*</span>
+                        </div>
+                        <div class="input-wrapper-christmas">
+                            <div class="input-icon-christmas">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <input type="text" 
+                                   id="title" 
+                                   name="title" 
+                                   required 
+                                   value="{{ book.title }}"
+                                   placeholder="Введите новогоднее название книги"
+                                   class="christmas-input">
+                            <div class="input-decoration">🎯</div>
+                        </div>
+                        <div class="input-hint">
+                            <i class="fas fa-lightbulb"></i> Название должно быть праздничным и привлекательным!
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-christmas">
+                        <div class="input-label-christmas">
+                            <i class="fas fa-user-pen"></i> 🎅 Автор <span class="required">*</span>
+                        </div>
+                        <div class="input-wrapper-christmas">
+                            <div class="input-icon-christmas">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <input type="text" 
+                                   id="author" 
+                                   name="author" 
+                                   required 
+                                   value="{{ book.author }}"
+                                   placeholder="Имя автора или новогоднего писателя"
+                                   class="christmas-input">
+                            <div class="input-decoration">✍️</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Детали книги -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">🎭</div>
+                        <h3>Детали книги</h3>
+                        <div class="section-ornament">🎁</div>
+                    </div>
+                    
+                    <div class="form-row-christmas">
+                        <div class="form-group-christmas">
+                            <div class="input-label-christmas">
+                                <i class="fas fa-tag"></i> 🎭 Жанр
+                            </div>
+                            <div class="input-wrapper-christmas">
+                                <div class="input-icon-christmas">
+                                    <i class="fas fa-theater-masks"></i>
+                                </div>
+                                <input type="text" 
+                                       id="genre" 
+                                       name="genre" 
+                                       value="{{ book.genre or '' }}"
+                                       placeholder="Новогодняя сказка, Рождественский роман, Зимние приключения"
+                                       class="christmas-input">
+                                <div class="input-decoration">🏷️</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group-christmas">
+                            <div class="input-label-christmas">
+                                <i class="fas fa-calendar"></i> 🗓️ Год издания
+                            </div>
+                            <div class="input-wrapper-christmas">
+                                <div class="input-icon-christmas">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <input type="number" 
+                                       id="year" 
+                                       name="year" 
+                                       min="1000" 
+                                       max="2024"
+                                       value="{{ book.year or '' }}"
+                                       placeholder="2023"
+                                       class="christmas-input">
+                                <div class="input-decoration">📅</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Описание -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">📄</div>
+                        <h3>Описание и содержание</h3>
+                        <div class="section-ornament">📚</div>
+                    </div>
+                    
+                    <div class="form-group-christmas">
+                        <div class="input-label-christmas">
+                            <i class="fas fa-file-alt"></i> 📄 Описание книги
+                        </div>
+                        <div class="input-wrapper-christmas">
+                            <textarea id="description" 
+                                      name="description" 
+                                      rows="4"
+                                      placeholder="Опишите новогоднюю магию и праздничное настроение книги..."
+                                      class="christmas-textarea">{{ book.description or '' }}</textarea>
+                        </div>
+                        <div class="textarea-hint">
+                            <i class="fas fa-magic"></i> Используйте праздничные слова и создайте новогоднее настроение!
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-christmas">
+                        <div class="input-label-christmas">
+                            <i class="fas fa-sticky-note"></i> 📝 Общие заметки
+                        </div>
+                        <div class="input-wrapper-christmas">
+                            <textarea id="notes" 
+                                      name="notes" 
+                                      rows="3"
+                                      placeholder="Праздничные заметки о книге для всех читателей..."
+                                      class="christmas-textarea">{{ book.notes or '' }}</textarea>
+                        </div>
+                        <div class="textarea-hint">
+                            <i class="fas fa-users"></i> Эти заметки увидят все пользователи библиотеки
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-christmas">
+                        <div class="input-label-christmas">
+                            <i class="fas fa-book-open"></i> 📖 Содержание книги
+                        </div>
+                        <div class="input-wrapper-christmas">
+                            <textarea id="content" 
+                                      name="content" 
+                                      rows="10"
+                                      placeholder="Введите полный текст новогодней истории или оставьте пустым..."
+                                      class="christmas-textarea large">{{ book.content or '' }}</textarea>
+                        </div>
+                        <div class="textarea-hint">
+                            <i class="fas fa-info-circle"></i> ✨ Вы можете использовать HTML для праздничного оформления текста
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Обложка -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon">🖼️</div>
+                        <h3>Новогодняя обложка</h3>
+                        <div class="section-ornament">🎨</div>
+                    </div>
+                    
+                    <div class="form-group-christmas">
+                        <div class="input-label-christmas">
+                            <i class="fas fa-image"></i> 🖼️ Обложка книги
+                        </div>
+                        
+                        <!-- Поле загрузки файла -->
+                        <div class="file-upload-christmas" onclick="document.getElementById('image').click()">
+                            <div class="upload-icon">📤</div>
+                            <div class="upload-text">
+                                <div class="upload-title">Загрузите новогоднюю обложку</div>
+                                <div class="upload-hint">Нажмите для выбора файла или перетащите сюда</div>
+                            </div>
+                            <input type="file" 
+                                   id="image" 
+                                   name="image" 
+                                   accept="image/*" 
+                                   style="display: none;"
+                                   onchange="previewImage(event)">
+                        </div>
+                        
+                        <!-- Текущая обложка -->
+                        {% if book.image_filename %}
+                        <div id="currentImage" class="current-image-christmas">
+                            <div class="current-header">
+                                <i class="fas fa-image"></i> 🖼️ Текущая обложка
+                            </div>
+                            <div class="current-content">
+                                <img src="/static/img/book_covers/{{ book.image_filename }}" 
+                                     alt="{{ book.title }}" 
+                                     class="current-cover">
+                                <div class="current-info">
+                                    <p><strong>📖 Книга:</strong> {{ book.title }}</p>
+                                    <p><i class="fas fa-info-circle"></i> Если загрузить новое изображение, эта обложка будет заменена</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Предпросмотр новой обложки -->
+                        <div id="imagePreview" class="preview-container" style="display: none;">
+                            <div class="preview-header">
+                                <i class="fas fa-eye"></i> 👀 Предпросмотр новой обложки
+                            </div>
+                            <div class="preview-content">
+                                <img id="preview" src="#" alt="Предпросмотр обложки" class="preview-image">
+                                <div id="imageInfo" class="preview-info"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Информация об обложке -->
+                        <div class="cover-info-christmas">
+                            <div class="info-header">
+                                <i class="fas fa-gift"></i> 🎁 Новогодние рекомендации для обложки
+                            </div>
+                            <div class="info-content">
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <div class="item-icon">🎨</div>
+                                        <div class="item-content">
+                                            <strong>Соотношение сторон</strong>
+                                            <p>2:3 (как у праздничной книги)</p>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="item-icon">📏</div>
+                                        <div class="item-content">
+                                            <strong>Рекомендуемый размер</strong>
+                                            <p>600×900 пикселей</p>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="item-icon">🖼️</div>
+                                        <div class="item-content">
+                                            <strong>Форматы</strong>
+                                            <p>JPG, PNG, GIF</p>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <div class="item-icon">⚖️</div>
+                                        <div class="item-content">
+                                            <strong>Максимальный размер</strong>
+                                            <p>5 MB</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="info-tip">
+                                    <i class="fas fa-star"></i> 💡 <strong>Совет:</strong> Выберите обложку с новогодним настроением!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Кнопки действий -->
+                <div class="form-section actions-section">
+                    <div class="section-header">
+                        <div class="section-icon">🎯</div>
+                        <h3>Действия с книгой</h3>
+                        <div class="section-ornament">✨</div>
+                    </div>
+                    
+                    <div class="actions-christmas">
+                        <button type="submit" class="btn-christmas-save">
+                            <div class="btn-content">
+                                <div class="btn-icon">💾</div>
+                                <div class="btn-text">Сохранить изменения</div>
+                                <div class="btn-sparkles">✨</div>
+                            </div>
+                            <div class="btn-effect"></div>
+                        </button>
+                        
+                        <div class="action-buttons">
+                            <a href="/book/{{ book.id }}" class="btn-christmas-cancel">
+                                <i class="fas fa-times"></i> 🎄 Отмена
+                            </a>
+                            <a href="/book/{{ book.id }}/delete" 
+                               class="btn-christmas-delete"
+                               onclick="return confirmDelete('{{ book.title }}')">
+                                <i class="fas fa-trash"></i> 🗑️ Удалить книгу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Важная информация -->
+        <div class="important-info-christmas">
+            <div class="info-card important">
+                <div class="info-icon">⚠️</div>
+                <div class="info-content">
+                    <h3><i class="fas fa-lightbulb"></i> Важная информация!</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="item-icon">📚</div>
+                            <div class="item-content">
+                                <strong>Общая информация</strong>
+                                <p>Вы редактируете информацию о книге, которая видна всем пользователям библиотеки</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="item-icon">👤</div>
+                            <div class="item-content">
+                                <strong>Личные данные</strong>
+                                <p>Статусы чтения и личные заметки пользователей редактируются ими самостоятельно</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="item-icon">⭐</div>
+                            <div class="item-content">
+                                <strong>Обязательные поля</strong>
+                                <p>Поля, отмеченные <span class="required">*</span>, обязательны для заполнения</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="item-icon">🖼️</div>
+                            <div class="item-content">
+                                <strong>Обложка</strong>
+                                <p>Если не указать новую обложку, текущая останется без изменений</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-footer">
+                        <i class="fas fa-tree"></i> 🎄 Пусть ваша книга станет праздничным подарком для читателей!
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Плавающие украшения -->
+        <div class="floating-decorations">
+            <div class="decoration decoration-1">🎄</div>
+            <div class="decoration decoration-2">📚</div>
+            <div class="decoration decoration-3">✨</div>
+            <div class="decoration decoration-4">🎁</div>
+            <div class="decoration decoration-5">⭐</div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Новогодние переменные */
+:root {
+    --christmas-red: #c62828;
+    --christmas-green: #2e7d32;
+    --christmas-gold: #ffd700;
+    --christmas-silver: #e0e0e0;
+    --winter-blue: #0d47a1;
+    --snow-white: #f8f9fa;
+    --candy-cane: #ff6b6b;
+}
+
+/* Основной контейнер */
+.christmas-edit-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e8 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Новогодний фон */
+.christmas-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.edit-snowflakes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.edit-snowflakes .snowflake {
+    position: absolute;
+    color: var(--christmas-silver);
+    font-size: 1.2rem;
+    animation: snowFall 15s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes snowFall {
+    0% { 
+        transform: translateY(-100px) rotate(0deg); 
+        opacity: 0; 
+    }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.3; }
+    100% { 
+        transform: translateY(100vh) rotate(360deg); 
+        opacity: 0; 
+    }
+}
+
+.edit-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    display: flex;
+    justify-content: space-around;
+}
+
+.edit-lights .light {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    animation: lightBlink 1.5s infinite alternate;
+}
+
+.edit-lights .light:nth-child(odd) {
+    background-color: var(--christmas-red);
+    animation-delay: 0s;
+}
+
+.edit-lights .light:nth-child(even) {
+    background-color: var(--christmas-green);
+    animation-delay: 0.75s;
+}
+
+@keyframes lightBlink {
+    0% { opacity: 0.3; box-shadow: 0 0 5px currentColor; }
+    100% { opacity: 1; box-shadow: 0 0 15px currentColor; }
+}
+
+/* Основная форма */
+.christmas-edit-form {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    animation: formAppear 0.8s ease-out;
+}
+
+@keyframes formAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Баннер */
+.edit-banner {
+    background: linear-gradient(90deg, var(--christmas-red), var(--christmas-green), var(--christmas-gold));
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    border: 3px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.edit-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    animation: bannerShine 3s infinite;
+}
+
+@keyframes bannerShine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.banner-icon-left,
+.banner-icon-right {
+    font-size: 2.5rem;
+    animation: iconFloat 3s infinite ease-in-out;
+}
+
+.banner-icon-left { animation-delay: 0s; }
+.banner-icon-right { animation-delay: 1.5s; }
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(10deg); }
+}
+
+.banner-content h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.banner-subtitle {
+    margin: 0.5rem 0 0;
+    color: var(--christmas-gold);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.banner-decoration {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    display: flex;
+    gap: 5px;
+}
+
+.banner-decoration span {
+    font-size: 1rem;
+    animation: decorationSpin 2s infinite linear;
+}
+
+.banner-decoration span:nth-child(1) { animation-delay: 0s; }
+.banner-decoration span:nth-child(2) { animation-delay: 0.5s; }
+.banner-decoration span:nth-child(3) { animation-delay: 1s; }
+
+@keyframes decorationSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Информация о книге */
+.book-info-christmas {
+    margin-bottom: 2rem;
+}
+
+.info-card {
+    background: linear-gradient(135deg, rgba(255, 248, 225, 0.9), rgba(255, 248, 225, 0.95));
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid var(--christmas-gold);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.info-icon {
+    font-size: 2.5rem;
+    color: var(--christmas-red);
+    animation: infoIconFloat 3s infinite ease-in-out;
+}
+
+@keyframes infoIconFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.1); }
+}
+
+.info-content h3 {
+    color: var(--christmas-red);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-content p {
+    color: var(--christmas-green);
+    margin: 0.3rem 0;
+    line-height: 1.5;
+}
+
+.book-genre {
+    background: rgba(46, 125, 50, 0.1);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--christmas-green);
+    border: 1px solid rgba(46, 125, 50, 0.3);
+}
+
+/* Карточка формы */
+.form-christmas-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    border: 3px solid var(--christmas-red);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    margin-bottom: 2rem;
+}
+
+/* Секции формы */
+.form-section {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px dashed var(--christmas-gold);
+}
+
+.form-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.section-icon {
+    font-size: 2rem;
+    color: var(--christmas-red);
+    animation: sectionIconFloat 2s infinite ease-in-out;
+}
+
+@keyframes sectionIconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.section-header h3 {
+    color: var(--christmas-green);
+    margin: 0;
+    font-size: 1.3rem;
+    flex: 1;
+}
+
+.section-ornament {
+    font-size: 1.5rem;
+    color: var(--christmas-gold);
+    animation: ornamentSpin 3s infinite linear;
+}
+
+@keyframes ornamentSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Элементы формы */
+.form-group-christmas {
+    margin-bottom: 1.5rem;
+}
+
+.input-label-christmas {
+    color: var(--christmas-red);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.input-label-christmas .required {
+    color: #ff4444;
+    margin-left: 0.2rem;
+}
+
+.input-wrapper-christmas {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon-christmas {
+    position: absolute;
+    left: 1rem;
+    color: var(--christmas-green);
+    font-size: 1.2rem;
+    z-index: 1;
+}
+
+.christmas-input,
+.christmas-textarea {
+    width: 100%;
+    padding: 1rem 1rem 1rem 3rem;
+    border: 2px solid var(--christmas-gold);
+    border-radius: 12px;
+    background: white;
+    color: var(--christmas-green);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+    font-family: inherit;
+}
+
+.christmas-textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.christmas-textarea.large {
+    min-height: 200px;
+}
+
+.christmas-input:focus,
+.christmas-textarea:focus {
+    outline: none;
+    border-color: var(--christmas-red);
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1), inset 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.christmas-input::placeholder,
+.christmas-textarea::placeholder {
+    color: #ccc;
+}
+
+.input-decoration {
+    position: absolute;
+    right: 1rem;
+    font-size: 1.2rem;
+    color: var(--christmas-green);
+    animation: decorationFloat 2s infinite ease-in-out;
+}
+
+@keyframes decorationFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-3px) rotate(10deg); }
+}
+
+.input-hint,
+.textarea-hint {
+    color: var(--christmas-green);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.8;
+}
+
+/* Строка формы */
+.form-row-christmas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .form-row-christmas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Загрузка файла */
+.file-upload-christmas {
+    border: 2px dashed var(--christmas-gold);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    background: rgba(255, 215, 0, 0.05);
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 1.5rem;
+}
+
+.file-upload-christmas:hover {
+    background: rgba(255, 215, 0, 0.1);
+    border-color: var(--christmas-red);
+    transform: translateY(-2px);
+}
+
+.upload-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--christmas-red);
+    animation: uploadIconFloat 2s infinite ease-in-out;
+}
+
+@keyframes uploadIconFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.1); }
+}
+
+.upload-text {
+    color: var(--christmas-green);
+}
+
+.upload-title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.upload-hint {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Текущая обложка */
+.current-image-christmas {
+    background: linear-gradient(135deg, rgba(248, 249, 250, 0.9), rgba(248, 249, 250, 0.95));
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 2px solid var(--christmas-green);
+    margin: 1.5rem 0;
+}
+
+.current-header {
+    color: var(--christmas-green);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.current-content {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.current-cover {
+    width: 150px;
+    height: 225px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid var(--christmas-gold);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.current-info {
+    flex: 1;
+}
+
+.current-info p {
+    color: var(--christmas-green);
+    margin: 0.5rem 0;
+    line-height: 1.5;
+}
+
+/* Предпросмотр */
+.preview-container {
+    background: linear-gradient(135deg, rgba(225, 245, 225, 0.9), rgba(225, 245, 225, 0.95));
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 2px solid var(--christmas-green);
+    margin: 1.5rem 0;
+}
+
+.preview-header {
+    color: var(--christmas-green);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.preview-content {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.preview-image {
+    width: 150px;
+    height: 225px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid var(--christmas-gold);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.preview-info {
+    flex: 1;
+    color: var(--christmas-green);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Информация об обложке */
+.cover-info-christmas {
+    background: linear-gradient(135deg, rgba(255, 248, 225, 0.8), rgba(255, 248, 225, 0.9));
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 2px solid var(--christmas-gold);
+    margin-top: 1.5rem;
+}
+
+.info-header {
+    color: var(--christmas-red);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.info-item {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+}
+
+.item-icon {
+    font-size: 1.2rem;
+    color: var(--christmas-red);
+    flex-shrink: 0;
+}
+
+.item-content {
+    flex: 1;
+}
+
+.item-content strong {
+    color: var(--christmas-green);
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.item-content p {
+    color: var(--christmas-green);
+    font-size: 0.85rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.info-tip {
+    color: var(--christmas-red);
+    font-size: 0.9rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--christmas-gold);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Кнопка сохранения */
+.btn-christmas-save {
+    width: 100%;
+    background: linear-gradient(135deg, var(--christmas-green), #2e7d32);
+    color: white;
+    border: 3px solid var(--christmas-gold);
+    padding: 1.3rem;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    margin-bottom: 1.5rem;
+}
+
+.btn-christmas-save:hover {
+    background: linear-gradient(135deg, #1b5e20, var(--christmas-green));
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(46, 125, 50, 0.4);
+}
+
+.btn-christmas-save:active {
+    transform: translateY(-1px);
+}
+
+.btn-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-icon {
+    font-size: 1.5rem;
+    animation: btnIconFloat 2s infinite ease-in-out;
+}
+
+@keyframes btnIconFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.1); }
+}
+
+.btn-sparkles {
+    animation: sparkle 1.5s infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.btn-effect {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: btnShine 2.5s infinite;
+}
+
+@keyframes btnShine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Кнопки действий */
+.actions-section {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn-christmas-cancel,
+.btn-christmas-delete {
+    flex: 1;
+    text-align: center;
+    padding: 0.9rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-christmas-cancel {
+    background: linear-gradient(135deg, var(--christmas-gold), #ffc107);
+    color: var(--christmas-red);
+    border: 2px solid var(--christmas-red);
+}
+
+.btn-christmas-cancel:hover {
+    background: linear-gradient(135deg, #ffc107, var(--christmas-gold));
+    transform: translateY(-2px);
+}
+
+.btn-christmas-delete {
+    background: linear-gradient(135deg, var(--christmas-red), #d32f2f);
+    color: white;
+    border: 2px solid var(--christmas-gold);
+}
+
+.btn-christmas-delete:hover {
+    background: linear-gradient(135deg, #b71c1c, var(--christmas-red));
+    transform: translateY(-2px);
+}
+
+/* Важная информация */
+.important-info-christmas {
+    margin-top: 2rem;
+}
+
+.info-card.important {
+    background: linear-gradient(135deg, rgba(255, 248, 225, 0.9), rgba(255, 248, 225, 0.95));
+    border-radius: 15px;
+    padding: 2rem;
+    border: 2px solid var(--christmas-red);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.info-card.important .info-icon {
+    color: var(--christmas-red);
+}
+
+.info-card.important h3 {
+    color: var(--christmas-red);
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.info-footer {
+    color: var(--christmas-green);
+    font-weight: 600;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--christmas-gold);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Плавающие украшения */
+.floating-decorations {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.decoration {
+    position: absolute;
+    font-size: 2rem;
+    animation: decorationFloat 20s infinite linear;
+    opacity: 0.6;
+}
+
+.decoration-1 {
+    left: 5%;
+    animation-delay: 0s;
+    animation-duration: 25s;
+}
+
+.decoration-2 {
+    left: 20%;
+    animation-delay: 5s;
+    animation-duration: 20s;
+}
+
+.decoration-3 {
+    left: 40%;
+    animation-delay: 10s;
+    animation-duration: 30s;
+}
+
+.decoration-4 {
+    left: 60%;
+    animation-delay: 15s;
+    animation-duration: 22s;
+}
+
+.decoration-5 {
+    left: 80%;
+    animation-delay: 20s;
+    animation-duration: 28s;
+}
+
+@keyframes decorationFloat {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .christmas-edit-form {
+        padding: 10px;
+    }
+    
+    .edit-banner {
+        padding: 1rem;
+        gap: 1rem;
+        flex-direction: column;
+    }
+    
+    .banner-icon-left,
+    .banner-icon-right {
+        font-size: 2rem;
+    }
+    
+    .banner-content h1 {
+        font-size: 1.5rem;
+    }
+    
+    .form-christmas-card {
+        padding: 1.5rem;
+    }
+    
+    .current-content,
+    .preview-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .edit-banner {
+        padding: 0.8rem;
+    }
+    
+    .banner-content h1 {
+        font-size: 1.3rem;
+    }
+    
+    .form-christmas-card {
+        padding: 1rem;
+    }
+    
+    .section-header h3 {
+        font-size: 1.1rem;
+    }
+    
+    .current-cover,
+    .preview-image {
+        width: 120px;
+        height: 180px;
+    }
+}
+</style>
+
+<script>
+// Новогодние эффекты для страницы редактирования книги
+document.addEventListener('DOMContentLoaded', function() {
+    // Анимация снежинок
+    initSnowflakes();
+    
+    // Эффекты для полей ввода
+    initInputEffects();
+    
+    // Эффекты для кнопок
+    initButtonEffects();
+    
+    // Новогодние звуки
+    initChristmasSounds();
+    
+    // Интерактивные подсказки
+    initInteractiveHints();
+    
+    // Показать новогоднее сообщение
+    showChristmasMessage();
+});
+
+function initSnowflakes() {
+    const snowflakes = document.querySelectorAll('.edit-snowflakes .snowflake');
+    snowflakes.forEach((flake, index) => {
+        flake.style.left = Math.random() * 100 + '%';
+        flake.style.animationDelay = Math.random() * 15 + 's';
+        flake.style.fontSize = Math.random() * 10 + 10 + 'px';
+        flake.style.opacity = Math.random() * 0.2 + 0.1;
+    });
+}
+
+function initInputEffects() {
+    const inputs = document.querySelectorAll('.christmas-input, .christmas-textarea');
+    
+    inputs.forEach(input => {
+        // Эффект при фокусе
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'scale(1.02)';
+            createFieldSnowflakes(this.parentElement);
+        });
+        
+        // Эффект при потере фокуса
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'scale(1)';
+        });
+        
+        // Эффект при вводе
+        input.addEventListener('input', function() {
+            if (this.value.length > 0) {
+                this.style.borderColor = 'var(--christmas-green)';
+            } else {
+                this.style.borderColor = 'var(--christmas-gold)';
+            }
+        });
+    });
+}
+
+function createFieldSnowflakes(element) {
+    for (let i = 0; i < 2; i++) {
+        setTimeout(() => {
+            const snowflake = document.createElement('div');
+            snowflake.innerHTML = '❄';
+            snowflake.style.position = 'absolute';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.top = '-15px';
+            snowflake.style.fontSize = '0.8rem';
+            snowflake.style.opacity = '0.7';
+            snowflake.style.animation = 'fieldSnowflakeFall 1s linear forwards';
+            snowflake.style.pointerEvents = 'none';
+            snowflake.style.zIndex = '100';
+            
+            element.appendChild(snowflake);
+            
+            setTimeout(() => {
+                if (snowflake.parentNode) {
+                    snowflake.remove();
+                }
+            }, 1000);
+        }, i * 200);
+    }
+    
+    // Добавляем анимацию для снежинок
+    if (!document.querySelector('style[data-field-snowflakes]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-field-snowflakes', 'true');
+        style.textContent = `
+            @keyframes fieldSnowflakeFall {
+                0% { 
+                    transform: translateY(0) rotate(0deg); 
+                    opacity: 0; 
+                }
+                20% { opacity: 1; }
+                80% { opacity: 1; }
+                100% { 
+                    transform: translateY(30px) rotate(180deg); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function initButtonEffects() {
+    const saveBtn = document.querySelector('.btn-christmas-save');
+    
+    if (saveBtn) {
+        saveBtn.addEventListener('mouseenter', function() {
+            createButtonSparkles(this);
+        });
+        
+        saveBtn.addEventListener('click', function(e) {
+            // Добавляем эффект клика
+            createSaveClickEffect(e);
+            
+            // Проверяем обязательные поля
+            if (!validateForm()) {
+                e.preventDefault();
+                showChristmasError('🎅 Пожалуйста, заполните все обязательные поля!');
+                return;
+            }
+            
+            // Показываем сообщение о сохранении
+            setTimeout(() => {
+                console.log('%c✨ Сохраняем новогодние изменения книги! 🎄', 
+                    'font-size: 16px; color: #c62828; font-weight: bold;');
+            }, 500);
+        });
+    }
+}
+
+function createButtonSparkles(button) {
+    const rect = button.getBoundingClientRect();
+    
+    for (let i = 0; i < 5; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.innerHTML = '✨';
+        sparkle.style.position = 'absolute';
+        sparkle.style.left = Math.random() * rect.width + 'px';
+        sparkle.style.top = Math.random() * rect.height + 'px';
+        sparkle.style.fontSize = '1rem';
+        sparkle.style.zIndex = '10';
+        sparkle.style.animation = 'buttonSparkleFly 1s forwards';
+        sparkle.style.pointerEvents = 'none';
+        
+        button.appendChild(sparkle);
+        
+        setTimeout(() => {
+            if (sparkle.parentNode) {
+                sparkle.remove();
+            }
+        }, 1000);
+    }
+    
+    // Добавляем анимацию для искр
+    if (!document.querySelector('style[data-button-sparkle]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-button-sparkle', 'true');
+        style.textContent = `
+            @keyframes buttonSparkleFly {
+                0% { 
+                    transform: scale(0) rotate(0deg); 
+                    opacity: 0; 
+                }
+                50% { 
+                    transform: scale(1) rotate(180deg); 
+                    opacity: 1; 
+                }
+                100% { 
+                    transform: scale(0) rotate(360deg); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function createSaveClickEffect(e) {
+    const x = e.clientX;
+    const y = e.clientY;
+    
+    const effect = document.createElement('div');
+    effect.innerHTML = '💾';
+    effect.style.position = 'fixed';
+    effect.style.left = x + 'px';
+    effect.style.top = y + 'px';
+    effect.style.fontSize = '2rem';
+    effect.style.transform = 'translate(-50%, -50%)';
+    effect.style.zIndex = '10000';
+    effect.style.animation = 'saveClickEffect 0.6s forwards';
+    effect.style.pointerEvents = 'none';
+    
+    document.body.appendChild(effect);
+    
+    setTimeout(() => {
+        if (effect.parentNode) {
+            effect.remove();
+        }
+    }, 600);
+    
+    // Добавляем анимацию для клика
+    if (!document.querySelector('style[data-save-click]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-save-click', 'true');
+        style.textContent = `
+            @keyframes saveClickEffect {
+                0% { 
+                    transform: translate(-50%, -50%) scale(0); 
+                    opacity: 1; 
+                }
+                50% { 
+                    transform: translate(-50%, -50%) scale(1.5); 
+                    opacity: 0.7; 
+                }
+                100% { 
+                    transform: translate(-50%, -50%) scale(2); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function validateForm() {
+    const title = document.getElementById('title').value.trim();
+    const author = document.getElementById('author').value.trim();
+    
+    if (!title || !author) {
+        // Подсвечиваем незаполненные поля
+        if (!title) {
+            document.getElementById('title').style.borderColor = '#ff4444';
+        }
+        if (!author) {
+            document.getElementById('author').style.borderColor = '#ff4444';
+        }
+        return false;
+    }
+    
+    return true;
+}
+
+function showChristmasError(message) {
+    // Создаем сообщение об ошибке
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'christmas-error';
+    errorDiv.innerHTML = `
+        <div class="error-icon">❌</div>
+        <div class="error-message">${message}</div>
+    `;
+    
+    errorDiv.style.position = 'fixed';
+    errorDiv.style.top = '20px';
+    errorDiv.style.right = '20px';
+    errorDiv.style.background = 'linear-gradient(135deg, #c62828, #d32f2f)';
+    errorDiv.style.color = 'white';
+    errorDiv.style.padding = '1rem 1.5rem';
+    errorDiv.style.borderRadius = '10px';
+    errorDiv.style.border = '2px solid var(--christmas-gold)';
+    errorDiv.style.boxShadow = '0 5px 20px rgba(0,0,0,0.3)';
+    errorDiv.style.zIndex = '10000';
+    errorDiv.style.display = 'flex';
+    errorDiv.style.alignItems = 'center';
+    errorDiv.style.gap = '0.5rem';
+    errorDiv.style.animation = 'errorAppear 0.5s ease-out';
+    
+    document.body.appendChild(errorDiv);
+    
+    // Автоматическое скрытие через 3 секунды
+    setTimeout(() => {
+        errorDiv.style.animation = 'errorDisappear 0.5s ease-out forwards';
+        setTimeout(() => {
+            if (errorDiv.parentNode) {
+                errorDiv.remove();
+            }
+        }, 500);
+    }, 3000);
+    
+    // Добавляем анимации для ошибки
+    if (!document.querySelector('style[data-christmas-error]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-christmas-error', 'true');
+        style.textContent = `
+            @keyframes errorAppear {
+                from { 
+                    transform: translateX(100%) rotate(10deg); 
+                    opacity: 0; 
+                }
+                to { 
+                    transform: translateX(0) rotate(0deg); 
+                    opacity: 1; 
+                }
+            }
+            
+            @keyframes errorDisappear {
+                from { 
+                    transform: translateX(0) rotate(0deg); 
+                    opacity: 1; 
+                }
+                to { 
+                    transform: translateX(100%) rotate(10deg); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function previewImage(event) {
+    const input = event.target;
+    const preview = document.getElementById('preview');
+    const previewContainer = document.getElementById('imagePreview');
+    const imageInfo = document.getElementById('imageInfo');
+    const currentImage = document.getElementById('currentImage');
+    
+    if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            previewContainer.style.display = 'block';
+            
+            if (currentImage) {
+                currentImage.style.opacity = '0.6';
+                currentImage.style.transform = 'scale(0.98)';
+                currentImage.style.transition = 'all 0.3s';
+            }
+            
+            // Отображаем информацию о файле
+            const sizeInKB = Math.round(file.size / 1024);
+            imageInfo.innerHTML = `
+                <strong>🎨 Информация о новой обложке:</strong><br><br>
+                📄 <strong>Имя:</strong> ${file.name}<br>
+                📏 <strong>Размер:</strong> ${sizeInKB} KB<br>
+                🖼️ <strong>Тип:</strong> ${file.type}<br>
+                🎯 <strong>Статус:</strong> Готово к загрузке!
+            `;
+            
+            // Проверяем размер файла
+            if (file.size > 5 * 1024 * 1024) {
+                showChristmasError('🎅 Файл слишком большой! Максимальный размер - 5 MB.');
+                input.value = '';
+                previewContainer.style.display = 'none';
+                if (currentImage) {
+                    currentImage.style.opacity = '1';
+                    currentImage.style.transform = 'scale(1)';
+                }
+            } else {
+                // Показываем праздничное сообщение
+                console.log('%c🖼️ Новогодняя обложка выбрана! 🎄', 
+                    'font-size: 14px; color: #2e7d32; font-weight: bold;');
+            }
+        };
+        
+        reader.readAsDataURL(file);
+    } else {
+        previewContainer.style.display = 'none';
+        if (currentImage) {
+            currentImage.style.opacity = '1';
+            currentImage.style.transform = 'scale(1)';
+        }
+    }
+}
+
+function initChristmasSounds() {
+    const form = document.getElementById('editBookForm');
+    
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            console.log('🔔 Сохраняем новогоднюю книгу...');
+        });
+    }
+    
+    // Звуки при взаимодействии с кнопками
+    document.querySelectorAll('button, a').forEach(element => {
+        element.addEventListener('click', function() {
+            console.log('✨ Новогоднее действие!');
+        });
+    });
+}
+
+function initInteractiveHints() {
+    // Добавляем подсказки для полей
+    const fields = [
+        { id: 'title', hint: '🎄 Придумайте праздничное название!' },
+        { id: 'author', hint: '🎅 Укажите автора новогодней истории!' },
+        { id: 'genre', hint: '🎭 Выберите новогодний жанр!' },
+        { id: 'description', hint: '📖 Опишите праздничную магию книги!' },
+        { id: 'content', hint: '📚 Наполните книгу новогодним содержанием!' }
+    ];
+    
+    fields.forEach(field => {
+        const element = document.getElementById(field.id);
+        if (element) {
+            element.addEventListener('focus', function() {
+                showFieldHint(field.hint);
+            });
+        }
+    });
+}
+
+function showFieldHint(hint) {
+    // Создаем подсказку
+    const hintDiv = document.createElement('div');
+    hintDiv.className = 'field-hint';
+    hintDiv.innerHTML = `
+        <div class="hint-icon">💡</div>
+        <div class="hint-message">${hint}</div>
+    `;
+    
+    hintDiv.style.position = 'fixed';
+    hintDiv.style.top = '20px';
+    hintDiv.style.left = '50%';
+    hintDiv.style.transform = 'translateX(-50%)';
+    hintDiv.style.background = 'linear-gradient(135deg, var(--christmas-green), #2e7d32)';
+    hintDiv.style.color = 'white';
+    hintDiv.style.padding = '0.8rem 1.5rem';
+    hintDiv.style.borderRadius = '10px';
+    hintDiv.style.border = '2px solid var(--christmas-gold)';
+    hintDiv.style.boxShadow = '0 5px 20px rgba(0,0,0,0.3)';
+    hintDiv.style.zIndex = '10000';
+    hintDiv.style.display = 'flex';
+    hintDiv.style.alignItems = 'center';
+    hintDiv.style.gap = '0.5rem';
+    hintDiv.style.animation = 'hintAppear 0.5s ease-out';
+    
+    document.body.appendChild(hintDiv);
+    
+    // Удаляем предыдущие подсказки
+    const existingHints = document.querySelectorAll('.field-hint');
+    existingHints.forEach(hint => {
+        if (hint !== hintDiv) {
+            hint.remove();
+        }
+    });
+    
+    // Автоматическое скрытие через 2 секунды
+    setTimeout(() => {
+        if (hintDiv.parentNode) {
+            hintDiv.style.animation = 'hintDisappear 0.5s ease-out forwards';
+            setTimeout(() => {
+                if (hintDiv.parentNode) {
+                    hintDiv.remove();
+                }
+            }, 500);
+        }
+    }, 2000);
+    
+    // Добавляем анимации для подсказок
+    if (!document.querySelector('style[data-field-hint]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-field-hint', 'true');
+        style.textContent = `
+            @keyframes hintAppear {
+                from { 
+                    transform: translateX(-50%) translateY(-20px); 
+                    opacity: 0; 
+                }
+                to { 
+                    transform: translateX(-50%) translateY(0); 
+                    opacity: 1; 
+                }
+            }
+            
+            @keyframes hintDisappear {
+                from { 
+                    transform: translateX(-50%) translateY(0); 
+                    opacity: 1; 
+                }
+                to { 
+                    transform: translateX(-50%) translateY(-20px); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function showChristmasMessage() {
+    // Показываем приветственное сообщение
+    setTimeout(() => {
+        const messages = [
+            "🎄 Сделайте книгу по-новогоднему волшебной!",
+            "📚 Украсьте описание праздничными словами!",
+            "🎅 Выберите обложку с новогодним настроением!",
+            "✨ Пусть книга станет праздничным подарком для читателей!"
+        ];
+        
+        const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+        console.log('%c' + randomMessage, 'font-size: 14px; color: #ffd700; font-weight: bold;');
+    }, 1000);
+}
+
+function confirmDelete(bookTitle) {
+    // Показываем новогоднее подтверждение удаления
+    const confirmed = confirm(`🎅 Вы уверены, что хотите удалить книгу «${bookTitle}»?\n\n🎄 Это действие нельзя будет отменить!`);
+    
+    if (confirmed) {
+        console.log('%c🗑️ Удаляем книгу: ' + bookTitle, 'font-size: 14px; color: #c62828; font-weight: bold;');
+        return true;
+    } else {
+        console.log('%c✨ Отмена удаления книги 🎄', 'font-size: 14px; color: #2e7d32; font-weight: bold;');
+        return false;
+    }
+}
+
+// Предотвращаем отправку формы при нажатии Enter в текстовых полях
+document.getElementById('editBookForm').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter' && e.target.type !== 'textarea') {
+        e.preventDefault();
+        createEnterEffect(e.target);
+    }
+});
+
+function createEnterEffect(element) {
+    const effect = document.createElement('div');
+    effect.innerHTML = '↵';
+    effect.style.position = 'absolute';
+    effect.style.left = '50%';
+    effect.style.top = '50%';
+    effect.style.transform = 'translate(-50%, -50%)';
+    effect.style.fontSize = '1.5rem';
+    effect.style.color = 'var(--christmas-red)';
+    effect.style.fontWeight = 'bold';
+    effect.style.animation = 'enterEffect 0.5s forwards';
+    effect.style.pointerEvents = 'none';
+    effect.style.zIndex = '10';
+    
+    element.parentElement.appendChild(effect);
+    
+    setTimeout(() => {
+        if (effect.parentNode) {
+            effect.remove();
+        }
+    }, 500);
+    
+    // Добавляем анимацию для эффекта Enter
+    if (!document.querySelector('style[data-enter-effect]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-enter-effect', 'true');
+        style.textContent = `
+            @keyframes enterEffect {
+                0% { 
+                    transform: translate(-50%, -50%) scale(1); 
+                    opacity: 1; 
+                }
+                100% { 
+                    transform: translate(-50%, -100px) scale(0); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+</script>
+{% endblock %}

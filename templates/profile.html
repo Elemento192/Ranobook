@@ -1,0 +1,1725 @@
+{% extends "base.html" %}
+
+{% block title %}🎅 Мой новогодний профиль - Библиотека 🎄{% endblock %}
+
+{% block content %}
+<div class="profile-christmas-container">
+    <!-- Новогодний баннер профиля -->
+    <div class="christmas-profile-banner">
+        <div class="banner-content">
+            <div class="banner-icon">🎄</div>
+            <div class="banner-text">
+                <h1>Мой новогодний профиль</h1>
+                <p>Подводим итоги чтения уходящего года! 📚</p>
+            </div>
+            <div class="banner-icon">🎅</div>
+        </div>
+        <div class="banner-snowflakes">
+            <span>❄</span>
+            <span>❅</span>
+            <span>❆</span>
+            <span>❄</span>
+        </div>
+    </div>
+    
+    <!-- Информация о пользователе -->
+    <div class="profile-christmas-card">
+        <div class="profile-christmas-header">
+            <div class="avatar-christmas">
+                <div class="avatar-icon">
+                    🎅
+                </div>
+                <div class="avatar-hat">🎩</div>
+            </div>
+            <div class="user-details-christmas">
+                <h2 class="username-christmas">{{ user.username }}</h2>
+                <div class="user-meta">
+                    <p class="email-christmas">
+                        <i class="fas fa-envelope"></i> ✉️ {{ user.email }}
+                    </p>
+                    <p class="date-joined-christmas">
+                        <i class="fas fa-calendar-alt"></i> 🗓️ Зарегистрирован: {{ user.date_joined.strftime('%d.%m.%Y') if user.date_joined else 'Недавно' }}
+                    </p>
+                    <div class="user-achievements">
+                        {% if user.is_admin %}
+                        <span class="achievement-badge admin-badge-christmas">
+                            <i class="fas fa-crown"></i> 👑 Администратор
+                        </span>
+                        {% endif %}
+                        <span class="achievement-badge reader-badge">
+                            📚 Читатель
+                        </span>
+                        <span class="achievement-badge holiday-badge">
+                            🎄 Праздничное настроение
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Новогодние снежинки -->
+        <div class="profile-snowflakes">
+            {% for i in range(20) %}
+            <div class="snowflake">❄</div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Новогодняя статистика -->
+    <div class="christmas-stats-container">
+        <div class="stats-header">
+            <h3><i class="fas fa-chart-pie"></i> 🎄 Моя новогодняя статистика</h3>
+            <p>Итоги чтения в этом году</p>
+        </div>
+        
+        <div class="christmas-stats-grid">
+            <div class="stat-card-christmas stat-total">
+                <div class="stat-icon">📚</div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ stats.total if stats else 0 }}</div>
+                    <div class="stat-label">Всего книг</div>
+                </div>
+                <div class="stat-ornament">✨</div>
+            </div>
+            
+            <div class="stat-card-christmas stat-read">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ stats.read if stats else 0 }}</div>
+                    <div class="stat-label">Прочитано</div>
+                </div>
+                <div class="stat-ornament">🎁</div>
+            </div>
+            
+            <div class="stat-card-christmas stat-reading">
+                <div class="stat-icon">📖</div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ stats.reading if stats else 0 }}</div>
+                    <div class="stat-label">Читаю сейчас</div>
+                </div>
+                <div class="stat-ornament">🕯️</div>
+            </div>
+            
+            <div class="stat-card-christmas stat-planned">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ stats.plan_to_read if stats else 0 }}</div>
+                    <div class="stat-label">Запланировано</div>
+                </div>
+                <div class="stat-ornament">⭐</div>
+            </div>
+        </div>
+        
+        <!-- График прогресса -->
+<div class="progress-chart">
+    <div class="chart-header">
+        <h4><i class="fas fa-chart-bar"></i> 📊 Прогресс чтения в этом году</h4>
+    </div>
+    <div class="chart-bars">
+        <div class="chart-bar-container">
+            <div class="chart-bar" id="chart-read">
+                <span class="bar-label">Прочитано</span>
+            </div>
+        </div>
+        <div class="chart-bar-container">
+            <div class="chart-bar reading" id="chart-reading">
+                <span class="bar-label">Читаю сейчас</span>
+            </div>
+        </div>
+        <div class="chart-bar-container">
+            <div class="chart-bar planned" id="chart-planned">
+                <span class="bar-label">Запланировано</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Вставлен блок с данными статистики -->
+    <div id="stats-data" 
+         data-total="{{ stats.total if stats else 0 }}"
+         data-read="{{ stats.read if stats else 0 }}"
+         data-reading="{{ stats.reading if stats else 0 }}"
+         data-planned="{{ stats.plan_to_read if stats else 0 }}"
+         style="display: none;">
+    </div>
+</div>
+    
+    <!-- Мои новогодние книги -->
+    <div class="my-books-christmas">
+        <div class="books-header-christmas">
+            <h3><i class="fas fa-book-open"></i> 🎁 Моя новогодняя коллекция книг</h3>
+            <p>Книги, которые я читаю и планирую прочитать в праздники</p>
+        </div>
+        
+        {% if user_books and user_books|length > 0 %}
+        <div class="christmas-books-grid">
+            {% for user_book in user_books %}
+            {% set book = user_book.book if user_book.book else None %}
+            <div class="book-card-christmas {{ user_book.read_status if user_book.read_status else 'plan_to_read' }}">
+                <!-- Обложка книги с новогодним украшением -->
+                <div class="book-cover-christmas">
+                    <img src="{% if book and book.image_filename %}/static/img/book_covers/{{ book.image_filename }}{% else %}/static/img/default_cover.jpg{% endif %}" 
+                         alt="{{ book.title if book else 'Книга' }}"
+                         onerror="this.src='/static/img/default_cover.jpg'">
+                    <div class="cover-decoration">
+                        {% if user_book.read_status == "read" %}
+                        🎯
+                        {% elif user_book.read_status == "reading" %}
+                        📖
+                        {% else %}
+                        🎄
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Информация о книге -->
+                <div class="book-info-christmas">
+                    <!-- Статус книги -->
+                    <div class="book-status-christmas">
+                        {% if user_book.read_status == "read" %}
+                        <span class="status-badge status-read">
+                            <i class="fas fa-check-circle"></i> ✅ Прочитана
+                        </span>
+                        {% elif user_book.read_status == "reading" %}
+                        <span class="status-badge status-reading">
+                            <i class="fas fa-book-open"></i> 📖 Читаю сейчас
+                        </span>
+                        {% else %}
+                        <span class="status-badge status-planned">
+                            <i class="fas fa-clock"></i> 🎯 Запланирована
+                        </span>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Заголовок книги -->
+                    <h3 class="book-title-christmas">
+                        <a href="/book/{{ book.id if book else '#' }}">{{ book.title if book else 'Неизвестная книга' }}</a>
+                    </h3>
+                    
+                    <!-- Автор -->
+                    {% if book %}
+                    <p class="book-author-christmas">
+                        <i class="fas fa-user-pen"></i> 🎅 {{ book.author if book.author else 'Автор не указан' }}
+                    </p>
+                    {% endif %}
+                    
+                    <!-- Жанр -->
+                    {% if book and book.genre %}
+                    <p class="book-genre-christmas">
+                        <i class="fas fa-tag"></i> 🎁 {{ book.genre }}
+                    </p>
+                    {% endif %}
+                    
+                    <!-- Мои заметки -->
+                    {% if user_book.user_notes %}
+                    <div class="book-notes-christmas">
+                        <div class="notes-header">
+                            <i class="fas fa-sticky-note"></i> 📝 Мои новогодние заметки:
+                        </div>
+                        <div class="notes-content">
+                            {{ user_book.user_notes[:120] if user_book.user_notes else '' }}{% if user_book.user_notes and user_book.user_notes|length > 120 %}...{% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Даты чтения -->
+                    <div class="book-dates-christmas">
+                        {% if user_book.date_started %}
+                        <div class="date-item">
+                            <i class="fas fa-play-circle"></i> 🗓️ Начал: {{ user_book.date_started.strftime('%d.%m.%Y') if user_book.date_started else '' }}
+                        </div>
+                        {% endif %}
+                        {% if user_book.date_finished %}
+                        <div class="date-item">
+                            <i class="fas fa-flag-checkered"></i> 🏁 Завершил: {{ user_book.date_finished.strftime('%d.%m.%Y') if user_book.date_finished else '' }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Кнопки действий -->
+                    <div class="book-actions-christmas">
+                        {% if book %}
+                        <a href="/book/{{ book.id }}" class="btn-book-action btn-edit-status">
+                            <i class="fas fa-edit"></i> ✨ Изменить статус
+                        </a>
+                        <a href="/book/{{ book.id }}#comments" class="btn-book-action btn-add-review">
+                            <i class="fas fa-comment"></i> 💬 Написать отзыв
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Состояние пустой коллекции -->
+        <div class="empty-collection-christmas">
+            <div class="empty-content">
+                <div class="empty-icon">📚</div>
+                <h4>Ваша новогодняя коллекция пуста</h4>
+                <p>Добавьте книги, чтобы начать свое праздничное чтение!</p>
+                <p class="empty-hint">🎅 Идеи для начала: новогодние рассказы, зимние сказки, рождественские истории</p>
+                <a href="/books" class="btn-christmas-explore">
+                    <i class="fas fa-search"></i> 🎄 Исследовать каталог
+                </a>
+            </div>
+            <div class="empty-suggestions">
+                <h5>🎁 Попробуйте эти праздничные книги:</h5>
+                <ul>
+                    <li>📖 "Новогодние рассказы русских писателей"</li>
+                    <li>🎄 "Рождественская история" Чарльза Диккенса</li>
+                    <li>✨ "Зимние сказки" Ганса Христиана Андерсена</li>
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Новогодние цели на следующий год -->
+    <div class="new-year-goals">
+        <div class="goals-header">
+            <h3><i class="fas fa-sleigh"></i> 🎯 Мои новогодние цели чтения</h3>
+            <p>Что я планирую прочитать в следующем году</p>
+        </div>
+        
+        <div class="goals-content">
+            <div class="goal-form">
+                <div class="christmas-goal-form">
+                    <div class="form-group-christmas">
+                        <label for="reading_goal">
+                            <i class="fas fa-bullseye"></i> 🎯 Цель по книгам на следующий год
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-book input-icon"></i>
+                            <input type="number" id="reading_goal" name="reading_goal" 
+                                   min="1" max="100" value="12"
+                                   placeholder="Сколько книг планируете прочитать?">
+                            <span class="input-suffix">книг</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-christmas">
+                        <label for="reading_time">
+                            <i class="fas fa-clock"></i> ⏰ Время на чтение в день
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-hourglass-half input-icon"></i>
+                            <input type="number" id="reading_time" name="reading_time" 
+                                   min="10" max="240" value="30"
+                                   placeholder="Минуты в день">
+                            <span class="input-suffix">минут</span>
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn-set-goals" onclick="setReadingGoals()">
+                        <i class="fas fa-check-circle"></i> ✨ Установить цели
+                    </button>
+                </div>
+            </div>
+            
+            <div class="goals-motivation">
+                <div class="motivation-card">
+                    <div class="motivation-icon">🌟</div>
+                    <div class="motivation-content">
+                        <h4>Совет от Деда Мороза:</h4>
+                        <p>Читайте хотя бы по 20 минут каждый день - это лучший подарок для своего ума в новом году!</p>
+                        <p class="motivation-stats">
+                            📊 <strong>20 минут × 365 дней = 7300 минут чтения в год!</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Новогодний совет -->
+    <div class="christmas-advice">
+        <div class="advice-content">
+            <div class="advice-icon">🎅</div>
+            <div class="advice-text">
+                <h3>Новогодний совет для чтения</h3>
+                <p>Составьте список книг, которые хотите прочитать в новом году, и отслеживайте свой прогресс в нашей библиотеке. 
+                Это отличный способ начать год с полезной привычки!</p>
+                <div class="advice-tips">
+                    <span class="tip">📚 Читайте каждый день</span>
+                    <span class="tip">🎄 Создайте праздничную атмосферу</span>
+                    <span class="tip">✨ Делитесь впечатлениями с друзьями</span>
+                    <span class="tip">🎁 Открывайте новые жанры</span>
+                </div>
+            </div>
+            <div class="advice-icon">📖</div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Основные стили новогоднего профиля */
+:root {
+    --christmas-red: #c62828;
+    --christmas-green: #2e7d32;
+    --christmas-gold: #ffd700;
+    --christmas-silver: #e0e0e0;
+    --winter-blue: #0d47a1;
+    --snow-white: #f8f9fa;
+    --candy-cane: #ff6b6b;
+}
+
+.profile-christmas-container {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 248, 225, 0.95));
+    border-radius: 25px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    border: 4px solid var(--christmas-gold);
+    position: relative;
+    overflow: hidden;
+    animation: profileGlow 4s infinite alternate;
+}
+
+@keyframes profileGlow {
+    0% { box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
+    100% { box-shadow: 0 10px 40px rgba(255, 215, 0, 0.3); }
+}
+
+/* Новогодний баннер */
+.christmas-profile-banner {
+    background: linear-gradient(90deg, var(--christmas-red), var(--christmas-green), var(--christmas-gold));
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    color: white;
+    margin-bottom: 2rem;
+    border: 3px solid white;
+    position: relative;
+    overflow: hidden;
+    animation: bannerGlow 3s infinite alternate;
+}
+
+@keyframes bannerGlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+.banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.banner-icon {
+    font-size: 3rem;
+    animation: iconFloat 3s infinite ease-in-out;
+}
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.banner-text h1 {
+    color: white;
+    margin-bottom: 0.5rem;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.banner-text p {
+    color: var(--christmas-gold);
+    font-size: 1.2rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+.banner-snowflakes {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.banner-snowflakes span {
+    font-size: 1.5rem;
+    animation: snowflakeSpin 3s infinite linear;
+    display: inline-block;
+    opacity: 0.8;
+}
+
+.banner-snowflakes span:nth-child(1) { animation-delay: 0s; }
+.banner-snowflakes span:nth-child(2) { animation-delay: 0.75s; }
+.banner-snowflakes span:nth-child(3) { animation-delay: 1.5s; }
+.banner-snowflakes span:nth-child(4) { animation-delay: 2.25s; }
+
+@keyframes snowflakeSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Карточка профиля */
+.profile-christmas-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 3px solid var(--christmas-red);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-christmas-header {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.avatar-christmas {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--christmas-red), var(--christmas-green));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid var(--christmas-gold);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.avatar-icon {
+    font-size: 3.5rem;
+    color: white;
+    animation: avatarPulse 2s infinite;
+}
+
+@keyframes avatarPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.avatar-hat {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    animation: hatBounce 3s infinite;
+}
+
+@keyframes hatBounce {
+    0%, 100% { transform: translateX(-50%) rotate(0deg); }
+    25% { transform: translateX(-50%) rotate(-10deg); }
+    75% { transform: translateX(-50%) rotate(10deg); }
+}
+
+.user-details-christmas {
+    flex: 1;
+    min-width: 300px;
+}
+
+.username-christmas {
+    color: var(--christmas-red);
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, var(--christmas-red), var(--christmas-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.user-meta p {
+    color: var(--christmas-green);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.user-meta i {
+    color: var(--christmas-red);
+    width: 20px;
+}
+
+.user-achievements {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.achievement-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-badge-christmas {
+    background: linear-gradient(135deg, var(--christmas-gold), #ffc107);
+    color: var(--christmas-red);
+    border: 2px solid var(--christmas-red);
+}
+
+.reader-badge {
+    background: linear-gradient(135deg, var(--christmas-green), #2e7d32);
+    color: white;
+    border: 2px solid var(--christmas-gold);
+}
+
+.holiday-badge {
+    background: linear-gradient(135deg, var(--christmas-red), #d32f2f);
+    color: white;
+    border: 2px solid var(--christmas-gold);
+}
+
+/* Снежинки в профиле */
+.profile-snowflakes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.snowflake {
+    position: absolute;
+    color: var(--christmas-silver);
+    font-size: 1rem;
+    animation: snowflakeFall 10s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes snowflakeFall {
+    0% { 
+        transform: translateY(-100px) rotate(0deg); 
+        opacity: 0; 
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { 
+        transform: translateY(1000px) rotate(360deg); 
+        opacity: 0; 
+    }
+}
+
+/* Статистика */
+.christmas-stats-container {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 248, 225, 0.9));
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 3px solid var(--christmas-green);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.stats-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.stats-header h3 {
+    color: var(--christmas-red);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.stats-header p {
+    color: var(--christmas-green);
+    font-size: 1.1rem;
+}
+
+.christmas-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card-christmas {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.stat-card-christmas:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.stat-total { border-color: var(--christmas-red); }
+.stat-read { border-color: var(--christmas-green); }
+.stat-reading { border-color: var(--christmas-gold); }
+.stat-planned { border-color: #2196f3; }
+
+.stat-icon {
+    font-size: 2.5rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f8f9fa;
+    flex-shrink: 0;
+}
+
+.stat-total .stat-icon { background: rgba(198, 40, 40, 0.1); color: var(--christmas-red); }
+.stat-read .stat-icon { background: rgba(46, 125, 50, 0.1); color: var(--christmas-green); }
+.stat-reading .stat-icon { background: rgba(255, 215, 0, 0.1); color: var(--christmas-gold); }
+.stat-planned .stat-icon { background: rgba(33, 150, 243, 0.1); color: #2196f3; }
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+    color: var(--christmas-red);
+}
+
+.stat-label {
+    color: var(--christmas-green);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.stat-ornament {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.2rem;
+    opacity: 0.5;
+    animation: ornamentFloat 3s infinite ease-in-out;
+}
+
+@keyframes ornamentFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(10deg); }
+}
+
+/* График прогресса */
+.progress-chart {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid var(--christmas-gold);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    margin-top: 2rem;
+}
+
+.chart-header {
+    margin-bottom: 1.5rem;
+}
+
+.chart-header h4 {
+    color: var(--christmas-red);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.chart-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.chart-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.chart-bar {
+    height: 30px;
+    background: linear-gradient(90deg, var(--christmas-red), #d32f2f);
+    border-radius: 15px;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    color: white;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    min-width: 60px;
+    width: 0%;
+    transition: width 1s ease;
+}
+
+.chart-bar.reading {
+    background: linear-gradient(90deg, var(--christmas-green), #2e7d32);
+}
+
+.chart-bar.planned {
+    background: linear-gradient(90deg, var(--christmas-gold), #ffc107);
+}
+
+.chart-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: chartShimmer 2s infinite;
+}
+
+@keyframes chartShimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Мои книги */
+.my-books-christmas {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 248, 225, 0.9));
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 3px solid var(--christmas-red);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.books-header-christmas {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.books-header-christmas h3 {
+    color: var(--christmas-red);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.books-header-christmas p {
+    color: var(--christmas-green);
+    font-size: 1.1rem;
+}
+
+.christmas-books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.book-card-christmas {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid transparent;
+}
+
+.book-card-christmas:hover {
+    transform: translateY(-10px) rotate(1deg);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.book-card-christmas.read {
+    border-color: var(--christmas-green);
+}
+
+.book-card-christmas.reading {
+    border-color: var(--christmas-gold);
+}
+
+.book-card-christmas.plan_to_read {
+    border-color: #2196f3;
+}
+
+.book-cover-christmas {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.book-cover-christmas img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s;
+}
+
+.book-card-christmas:hover .book-cover-christmas img {
+    transform: scale(1.1);
+}
+
+.cover-decoration {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--christmas-gold);
+    color: var(--christmas-red);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    animation: decorationSpin 3s infinite linear;
+}
+
+@keyframes decorationSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.book-info-christmas {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-status-christmas {
+    margin-bottom: 1rem;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-read {
+    background: linear-gradient(135deg, rgba(46, 125, 50, 0.1), rgba(46, 125, 50, 0.2));
+    color: var(--christmas-green);
+    border: 1px solid var(--christmas-green);
+}
+
+.status-reading {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.2));
+    color: var(--christmas-gold);
+    border: 1px solid var(--christmas-gold);
+}
+
+.status-planned {
+    background: linear-gradient(135deg, rgba(33, 150, 243, 0.1), rgba(33, 150, 243, 0.2));
+    color: #2196f3;
+    border: 1px solid #2196f3;
+}
+
+.book-title-christmas {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.book-title-christmas a {
+    color: var(--christmas-red);
+    text-decoration: none;
+    background: linear-gradient(45deg, var(--christmas-red), var(--christmas-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.3s;
+}
+
+.book-title-christmas a:hover {
+    background: linear-gradient(45deg, var(--christmas-green), var(--christmas-red));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+}
+
+.book-author-christmas,
+.book-genre-christmas {
+    color: var(--christmas-green);
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.book-notes-christmas {
+    background: linear-gradient(135deg, rgba(255, 248, 225, 0.5), rgba(255, 248, 225, 0.8));
+    padding: 1rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    border-left: 4px solid var(--christmas-red);
+    flex-grow: 1;
+}
+
+.notes-header {
+    color: var(--christmas-red);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.notes-content {
+    color: var(--christmas-green);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.book-dates-christmas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin: 1rem 0;
+    font-size: 0.85rem;
+}
+
+.date-item {
+    color: var(--christmas-green);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.5rem;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 5px;
+}
+
+.book-actions-christmas {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--christmas-gold);
+}
+
+.btn-book-action {
+    flex: 1;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-edit-status {
+    background: linear-gradient(135deg, var(--christmas-green), #2e7d32);
+    color: white;
+    border: 2px solid var(--christmas-gold);
+}
+
+.btn-edit-status:hover {
+    background: linear-gradient(135deg, #1b5e20, var(--christmas-green));
+    transform: translateY(-2px);
+}
+
+.btn-add-review {
+    background: linear-gradient(135deg, var(--christmas-gold), #ffc107);
+    color: var(--christmas-red);
+    border: 2px solid var(--christmas-red);
+}
+
+.btn-add-review:hover {
+    background: linear-gradient(135deg, #ffc107, var(--christmas-gold));
+    transform: translateY(-2px);
+}
+
+/* Пустая коллекция */
+.empty-collection-christmas {
+    background: linear-gradient(135deg, rgba(255, 248, 225, 0.5), rgba(255, 248, 225, 0.8));
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    border: 3px dashed var(--christmas-red);
+    animation: emptyPulse 3s infinite alternate;
+}
+
+@keyframes emptyPulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.02); }
+}
+
+.empty-content {
+    margin-bottom: 2rem;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: emptyIconFloat 3s infinite ease-in-out;
+}
+
+@keyframes emptyIconFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(10deg); }
+}
+
+.empty-collection-christmas h4 {
+    color: var(--christmas-red);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.empty-collection-christmas p {
+    color: var(--christmas-green);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.empty-hint {
+    color: var(--christmas-gold) !important;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.btn-christmas-explore {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--christmas-red), #d32f2f);
+    color: white !important;
+    border: 3px solid var(--christmas-gold) !important;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 1rem;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 300px;
+    margin: 1rem auto;
+}
+
+.btn-christmas-explore:hover {
+    background: linear-gradient(135deg, #b71c1c, var(--christmas-red));
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(198, 40, 40, 0.3);
+}
+
+.empty-suggestions {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid var(--christmas-gold);
+}
+
+.empty-suggestions h5 {
+    color: var(--christmas-red);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.empty-suggestions ul {
+    list-style: none;
+    padding-left: 0;
+    text-align: left;
+}
+
+.empty-suggestions li {
+    color: var(--christmas-green);
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--christmas-gold);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.empty-suggestions li:last-child {
+    border-bottom: none;
+}
+
+/* Цели на следующий год */
+.new-year-goals {
+    background: linear-gradient(135deg, var(--christmas-green), #1b5e20);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 3px solid var(--christmas-gold);
+    color: white;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.goals-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.goals-header h3 {
+    color: var(--christmas-gold);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.goals-header p {
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+.goals-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.christmas-goal-form {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 2px solid var(--christmas-gold);
+}
+
+.form-group-christmas {
+    margin-bottom: 1.5rem;
+}
+
+.form-group-christmas label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--christmas-gold);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 1rem;
+    color: var(--christmas-gold);
+    font-size: 1.2rem;
+}
+
+.input-with-icon input {
+    flex: 1;
+    padding: 0.8rem 1rem 0.8rem 3rem;
+    border: 2px solid var(--christmas-gold);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--christmas-green);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.input-suffix {
+    position: absolute;
+    right: 1rem;
+    color: var(--christmas-gold);
+    font-weight: 600;
+}
+
+.btn-set-goals {
+    background: linear-gradient(135deg, var(--christmas-red), #d32f2f);
+    color: white;
+    border: 3px solid var(--christmas-gold);
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.btn-set-goals:hover {
+    background: linear-gradient(135deg, #b71c1c, var(--christmas-red));
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+}
+
+.goals-motivation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.motivation-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 2px solid var(--christmas-gold);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.motivation-icon {
+    font-size: 3rem;
+    animation: motivationGlow 2s infinite alternate;
+}
+
+@keyframes motivationGlow {
+    0% { filter: brightness(1); }
+    100% { filter: brightness(1.2); }
+}
+
+.motivation-content h4 {
+    color: var(--christmas-gold);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.motivation-content p {
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+}
+
+.motivation-stats {
+    color: var(--christmas-gold);
+    font-weight: 600;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--christmas-gold);
+}
+
+/* Новогодний совет */
+.christmas-advice {
+    background: linear-gradient(135deg, var(--christmas-red), #d32f2f);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 3px solid var(--christmas-gold);
+    color: white;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.advice-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.advice-icon {
+    font-size: 3rem;
+    animation: adviceIconFloat 3s infinite ease-in-out;
+}
+
+@keyframes adviceIconFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.advice-text {
+    flex: 1;
+    text-align: center;
+    min-width: 300px;
+}
+
+.advice-text h3 {
+    color: var(--christmas-gold);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.advice-text p {
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.advice-tips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.tip {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1px solid var(--christmas-gold);
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .profile-christmas-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .user-details-christmas {
+        min-width: auto;
+    }
+    
+    .christmas-books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-christmas-container {
+        padding: 1rem;
+    }
+    
+    .christmas-profile-banner {
+        padding: 1.5rem;
+    }
+    
+    .banner-text h1 {
+        font-size: 1.8rem;
+    }
+    
+    .banner-icon {
+        font-size: 2rem;
+    }
+    
+    .avatar-christmas {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .avatar-icon {
+        font-size: 2.5rem;
+    }
+    
+    .username-christmas {
+        font-size: 1.8rem;
+    }
+    
+    .christmas-stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .goals-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .christmas-books-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .book-cover-christmas {
+        height: 180px;
+    }
+    
+    .advice-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .christmas-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-card-christmas {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .book-actions-christmas {
+        flex-direction: column;
+    }
+    
+    .btn-book-action {
+        width: 100%;
+    }
+    
+    .advice-tips {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .tip {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+
+<script>
+// Новогодние эффекты для профиля
+document.addEventListener('DOMContentLoaded', function() {
+    // Анимация статистики при загрузке
+    animateStats();
+    
+    // Инициализация графика прогресса
+    initProgressChart();
+    
+    // Эффект при наведении на карточки книг
+    initBookCardEffects();
+    
+    // Анимация снежинок
+    initSnowflakes();
+    
+    // Новогодние звуки при взаимодействии
+    initChristmasSounds();
+    
+    // Показываем новогодние поздравления
+    showChristmasGreeting();
+});
+
+function initProgressChart() {
+    // Получаем данные статистики
+    <div id="stats-data" 
+     data-total="{{ stats.total if stats else 0 }}"
+     data-read="{{ stats.read if stats else 0 }}"
+     data-reading="{{ stats.reading if stats else 0 }}"
+     data-planned="{{ stats.plan_to_read if stats else 0 }}"
+     style="display: none;">
+    </div>
+    
+    // Функция для безопасного вычисления процента
+    function calculatePercentage(value) {
+        if (total === 0) return 0;
+        return Math.round((value / total) * 100);
+    }
+    
+    // Устанавливаем ширину баров с анимацией
+    setTimeout(() => {
+        const readBar = document.getElementById('chart-read');
+        const readingBar = document.getElementById('chart-reading');
+        const plannedBar = document.getElementById('chart-planned');
+        
+        if (readBar) {
+            const readPercent = calculatePercentage(read);
+            readBar.style.width = readPercent + '%';
+            readBar.innerHTML += `<span class="bar-percentage">${readPercent}%</span>`;
+        }
+        
+        if (readingBar) {
+            const readingPercent = calculatePercentage(reading);
+            readingBar.style.width = readingPercent + '%';
+            readingBar.innerHTML += `<span class="bar-percentage">${readingPercent}%</span>`;
+        }
+        
+        if (plannedBar) {
+            const plannedPercent = calculatePercentage(planned);
+            plannedBar.style.width = plannedPercent + '%';
+            plannedBar.innerHTML += `<span class="bar-percentage">${plannedPercent}%</span>`;
+        }
+    }, 500);
+}
+
+function animateStats() {
+    const statCards = document.querySelectorAll('.stat-card-christmas');
+    statCards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            card.style.transition = 'all 0.6s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 200);
+    });
+}
+
+function initBookCardEffects() {
+    const bookCards = document.querySelectorAll('.book-card-christmas');
+    
+    bookCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            // Добавляем эффект снежинок
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => createBookSnowflake(this), i * 100);
+            }
+        });
+    });
+}
+
+function createBookSnowflake(card) {
+    const snowflake = document.createElement('div');
+    snowflake.className = 'book-snowflake';
+    snowflake.innerHTML = '❄';
+    snowflake.style.position = 'absolute';
+    snowflake.style.left = Math.random() * 100 + '%';
+    snowflake.style.top = Math.random() * 100 + '%';
+    snowflake.style.fontSize = Math.random() * 15 + 10 + 'px';
+    snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+    snowflake.style.animation = 'bookSnowflakeFall 2s linear forwards';
+    snowflake.style.pointerEvents = 'none';
+    snowflake.style.zIndex = '10';
+    
+    card.appendChild(snowflake);
+    
+    setTimeout(() => {
+        if (snowflake.parentNode) {
+            snowflake.remove();
+        }
+    }, 2000);
+}
+
+function initSnowflakes() {
+    // Добавляем стили для снежинок книг
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes bookSnowflakeFall {
+            0% { 
+                transform: translateY(-20px) rotate(0deg); 
+                opacity: 0; 
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { 
+                transform: translateY(50px) rotate(180deg); 
+                opacity: 0; 
+            }
+        }
+        
+        .bar-percentage {
+            margin-left: auto;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+function initChristmasSounds() {
+    // Добавляем звуковые эффекты при клике
+    document.querySelectorAll('.btn-book-action, .btn-christmas-explore, .btn-set-goals').forEach(btn => {
+        btn.addEventListener('click', function() {
+            console.log('🔔 Новогодний звук!');
+        });
+    });
+}
+
+function showChristmasGreeting() {
+    // Новогоднее сообщение в консоли
+    console.log('%c🎄 С Новым Годом! 🎅', 'font-size: 18px; color: #c62828; font-weight: bold;');
+    console.log('%cПусть новый год принесет много интересных книг! 📚', 'font-size: 14px; color: #2e7d32;');
+}
+
+function setReadingGoals() {
+    const readingGoal = document.getElementById('reading_goal').value;
+    const readingTime = document.getElementById('reading_time').value;
+    
+    if (readingGoal && readingTime) {
+        // Создаем праздничный эффект
+        createConfettiEffect();
+        
+        // Показываем сообщение
+        alert(`🎯 Цели установлены!\n\n📚 Книг в год: ${readingGoal}\n⏰ Чтения в день: ${readingTime} минут\n\n🎄 Удачи в достижении целей!`);
+        
+        // Логируем в консоль
+        console.log(`🎯 Новогодние цели установлены: ${readingGoal} книг, ${readingTime} минут в день`);
+    } else {
+        alert('🎅 Пожалуйста, заполните все поля для установки целей!');
+    }
+}
+
+function createConfettiEffect() {
+    for (let i = 0; i < 20; i++) {
+        setTimeout(() => {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti-effect';
+            confetti.innerHTML = '✨';
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = '-50px';
+            confetti.style.fontSize = Math.random() * 20 + 15 + 'px';
+            confetti.style.zIndex = '10000';
+            confetti.style.animation = `confettiFall ${Math.random() * 2 + 1}s forwards`;
+            confetti.style.pointerEvents = 'none';
+            
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => {
+                if (confetti.parentNode) {
+                    confetti.remove();
+                }
+            }, 3000);
+        }, i * 100);
+    }
+    
+    // Добавляем стили для конфетти
+    if (!document.querySelector('style[data-confetti]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-confetti', 'true');
+        style.textContent = `
+            @keyframes confettiFall {
+                0% { 
+                    transform: translateY(0) rotate(0deg); 
+                    opacity: 1; 
+                }
+                100% { 
+                    transform: translateY(100vh) rotate(720deg); 
+                    opacity: 0; 
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+// Отслеживаем время на странице
+let timeOnProfile = 0;
+setInterval(() => {
+    timeOnProfile += 1;
+    
+    // Показываем советы каждые 30 секунд
+    if (timeOnProfile % 30 === 0) {
+        showRandomTip();
+    }
+}, 1000);
+
+function showRandomTip() {
+    const tips = [
+        "🎅 Совет: Составьте список книг для чтения в новом году!",
+        "📚 Идея: Попробуйте новый жанр книг в следующем году!",
+        "✨ Напоминание: Делитесь впечатлениями о книгах с друзьями!",
+        "🎄 Совет: Читайте по 20 минут перед сном для лучшего отдыха!"
+    ];
+    
+    const randomTip = tips[Math.floor(Math.random() * tips.length)];
+    console.log('%c' + randomTip, 'font-size: 14px; color: #ffd700; font-weight: bold;');
+}
+</script>
+{% endblock %}
